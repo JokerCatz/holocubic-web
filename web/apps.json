@@ -1,0 +1,3178 @@
+{
+ "source": "https://github.com/clocteck/holocubic-apps",
+ "note": "Metadata only. App code and assets are fetched at runtime from the original repository.",
+ "apps": [
+  {
+   "id": "2048",
+   "dir": "2048",
+   "name": "2048",
+   "name_zh": "2048",
+   "author": "",
+   "version": "1.0.1",
+   "category": "game",
+   "description": "Move and merge matching number tiles to reach a higher score",
+   "description_zh": "移動數字方塊並合併相同數字，挑戰更高分",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 744
+    },
+    {
+     "p": "font/tile_18.bin",
+     "s": 4612
+    },
+    {
+     "p": "main.lua",
+     "s": 30225
+    },
+    {
+     "p": "main.png",
+     "s": 29385
+    }
+   ]
+  },
+  {
+   "id": "afterglow",
+   "dir": "afterglow",
+   "name": "Afterglow",
+   "name_zh": "Afterglow 余辉",
+   "author": "baigemozhengliu",
+   "version": "1.0.1",
+   "category": "clock",
+   "description": "Retro instrument clock with tilt/gamepad theme switching and live microphone waveform",
+   "description_zh": "320x240 复古仪表时钟，支持左右倾斜及手柄切换主题，显示实时麦克风波形",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "partial",
+   "note": "示波器需要麥克風輸入，畫面可顯示但無訊號",
+   "files": [
+    {
+     "p": "FONT-LICENSE.txt",
+     "s": 2675
+    },
+    {
+     "p": "LICENSE",
+     "s": 1085
+    },
+    {
+     "p": "app.info",
+     "s": 422
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "controller.lua",
+     "s": 1238
+    },
+    {
+     "p": "ibm3270_10.bin",
+     "s": 2149
+    },
+    {
+     "p": "ibm3270_12.bin",
+     "s": 2822
+    },
+    {
+     "p": "ibm3270_16.bin",
+     "s": 4368
+    },
+    {
+     "p": "ibm3270_42.bin",
+     "s": 23860
+    },
+    {
+     "p": "main.lua",
+     "s": 18087
+    },
+    {
+     "p": "main.png",
+     "s": 8421
+    }
+   ]
+  },
+  {
+   "id": "aida_monitor",
+   "dir": "aida_monitor",
+   "name": "AIDA64 Monitor",
+   "name_zh": "AIDA64 監控",
+   "author": "",
+   "version": "0.5.3",
+   "category": "tool",
+   "description": "Dynamically renders AIDA64 RemoteSensor 320x240 LCD layouts and live sensor data",
+   "description_zh": "動態呈現 AIDA64 RemoteSensor 的 320×240 LCD 版面與即時感測器資料",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要電腦端的監控程式",
+   "files": [
+    {
+     "p": "aida_client.lua",
+     "s": 14502
+    },
+    {
+     "p": "aida_layout.lua",
+     "s": 21273
+    },
+    {
+     "p": "aida_pager.lua",
+     "s": 1955
+    },
+    {
+     "p": "aida_renderer.lua",
+     "s": 65952
+    },
+    {
+     "p": "aida_vector_font.lua",
+     "s": 15174
+    },
+    {
+     "p": "app.info",
+     "s": 981
+    },
+    {
+     "p": "config.lua",
+     "s": 1908
+    },
+    {
+     "p": "font/OFL.txt",
+     "s": 4387
+    },
+    {
+     "p": "font/aida_noto_sans_sc.ttf",
+     "s": 2432892
+    },
+    {
+     "p": "holo-aida-template.txt",
+     "s": 2840
+    },
+    {
+     "p": "holo-aida.rslcd",
+     "s": 2840
+    },
+    {
+     "p": "main.lua",
+     "s": 13099
+    },
+    {
+     "p": "main.png",
+     "s": 6810
+    },
+    {
+     "p": "modules/aida_font.so",
+     "s": 139800
+    },
+    {
+     "p": "temperature.lua",
+     "s": 1702
+    },
+    {
+     "p": "web.lua",
+     "s": 35548
+    }
+   ]
+  },
+  {
+   "id": "bilibili",
+   "dir": "bilibili",
+   "name": "BiliBili",
+   "name_zh": "BiliBili",
+   "author": "wzh",
+   "version": "0.1.0",
+   "category": "tool",
+   "description": "Bilibili fans, creator stats, posts, live, messages and feed",
+   "description_zh": "",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要帳號登入與雲端服務",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 319
+    },
+    {
+     "p": "backend.lua",
+     "s": 22544
+    },
+    {
+     "p": "feed_json.lua",
+     "s": 3140
+    },
+    {
+     "p": "font/OFL-NotoSansSC.txt",
+     "s": 4388
+    },
+    {
+     "p": "font/number40.bin",
+     "s": 2160
+    },
+    {
+     "p": "font/ui12.bin",
+     "s": 922124
+    },
+    {
+     "p": "index.html",
+     "s": 16229
+    },
+    {
+     "p": "input.lua",
+     "s": 2626
+    },
+    {
+     "p": "main.lua",
+     "s": 4862
+    },
+    {
+     "p": "main.png",
+     "s": 814
+    },
+    {
+     "p": "qrcode.lua",
+     "s": 3617
+    },
+    {
+     "p": "ui.lua",
+     "s": 15734
+    },
+    {
+     "p": "util.lua",
+     "s": 5489
+    },
+    {
+     "p": "web.lua",
+     "s": 2656
+    }
+   ]
+  },
+  {
+   "id": "BTC",
+   "dir": "BTC",
+   "name": "Ticker",
+   "name_zh": "行情看板",
+   "author": "",
+   "version": "3.0.1",
+   "category": "tool",
+   "description": "Searchable multi-market quotes with SD directories and saved settings",
+   "description_zh": "支援港股等多市場行情、SD 目錄搜尋與設定保存",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 978
+    },
+    {
+     "p": "backend.lua",
+     "s": 88729
+    },
+    {
+     "p": "catalog.lua",
+     "s": 9881
+    },
+    {
+     "p": "font/OFL-NotoSansCJK.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/btc_price_36.bin",
+     "s": 15584
+    },
+    {
+     "p": "font/btc_ui_de_12.bin",
+     "s": 3036
+    },
+    {
+     "p": "font/btc_ui_ja_12.bin",
+     "s": 156784
+    },
+    {
+     "p": "font/btc_ui_zh_cn_12.bin",
+     "s": 316876
+    },
+    {
+     "p": "font/btc_ui_zh_tw_12.bin",
+     "s": 263756
+    },
+    {
+     "p": "font/noto_sans_sc_medium_12_2bpp_common3000.bin",
+     "s": 156932
+    },
+    {
+     "p": "i18n.lua",
+     "s": 9945
+    },
+    {
+     "p": "index.html",
+     "s": 9004
+    },
+    {
+     "p": "labels.js",
+     "s": 14620
+    },
+    {
+     "p": "main.lua",
+     "s": 12685
+    },
+    {
+     "p": "main.png",
+     "s": 6511
+    },
+    {
+     "p": "storage.lua",
+     "s": 1433
+    },
+    {
+     "p": "ui.css",
+     "s": 12621
+    },
+    {
+     "p": "ui.js",
+     "s": 21769
+    },
+    {
+     "p": "ui.lua",
+     "s": 28448
+    },
+    {
+     "p": "web.lua",
+     "s": 5108
+    }
+   ]
+  },
+  {
+   "id": "ConwayLife",
+   "dir": "ConwayLife",
+   "name": "Conway's Life",
+   "name_zh": "生命遊戲",
+   "author": "wzh",
+   "version": "0.0.1",
+   "category": "game",
+   "description": "Runs an evolving cell grid with a subtle clock overlay",
+   "description_zh": "自動演化細胞網格，並在畫面中顯示時間",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 792
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "font/time_46.bin",
+     "s": 16232
+    },
+    {
+     "p": "main.lua",
+     "s": 24737
+    },
+    {
+     "p": "main.png",
+     "s": 2865
+    }
+   ]
+  },
+  {
+   "id": "CyberAquarium",
+   "dir": "CyberAquarium",
+   "name": "Cyber Aquarium",
+   "name_zh": "賽博魚缸",
+   "author": "Codex",
+   "version": "1.3.31",
+   "category": "media",
+   "description": "Choose a glowing neon, pixel-art, line or realistic aquarium with feeding and fishing",
+   "description_zh": "霓虹、Q 版像素、線條與寫實四種魚缸，支援網頁選魚、互動餵食與釣魚",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "FISH-CREDITS.txt",
+     "s": 2657
+    },
+    {
+     "p": "FONT-LICENSE.txt",
+     "s": 4394
+    },
+    {
+     "p": "LICENSE",
+     "s": 35149
+    },
+    {
+     "p": "app.info",
+     "s": 935
+    },
+    {
+     "p": "aquarium-ascii.bin",
+     "s": 2016
+    },
+    {
+     "p": "aquarium.lua",
+     "s": 42441
+    },
+    {
+     "p": "chibi/choices.png",
+     "s": 18798
+    },
+    {
+     "p": "chibi/q1.pak",
+     "s": 62504
+    },
+    {
+     "p": "chibi/q2.pak",
+     "s": 79368
+    },
+    {
+     "p": "chibi/q3.pak",
+     "s": 82654
+    },
+    {
+     "p": "chibi/q4.pak",
+     "s": 67464
+    },
+    {
+     "p": "chibi/q5.pak",
+     "s": 144530
+    },
+    {
+     "p": "chibi/q6.pak",
+     "s": 113840
+    },
+    {
+     "p": "chibi/q7.pak",
+     "s": 151288
+    },
+    {
+     "p": "chibi/q8.pak",
+     "s": 134920
+    },
+    {
+     "p": "chibi/qbed2.bmp",
+     "s": 76866
+    },
+    {
+     "p": "chibi/qbed4.bmp",
+     "s": 76866
+    },
+    {
+     "p": "chibi/qbed6.bmp",
+     "s": 76866
+    },
+    {
+     "p": "control.html",
+     "s": 32607
+    },
+    {
+     "p": "espresso/LICENSE.txt",
+     "s": 1071
+    },
+    {
+     "p": "espresso/bg2.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/bg3.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/bg4.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/bg5.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/bg6.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/bg7.bmp",
+     "s": 99266
+    },
+    {
+     "p": "espresso/f1.pak",
+     "s": 15688
+    },
+    {
+     "p": "espresso/f10.pak",
+     "s": 36488
+    },
+    {
+     "p": "espresso/f11.pak",
+     "s": 33448
+    },
+    {
+     "p": "espresso/f12.pak",
+     "s": 48008
+    },
+    {
+     "p": "espresso/f13.pak",
+     "s": 28808
+    },
+    {
+     "p": "espresso/f16.pak",
+     "s": 72008
+    },
+    {
+     "p": "espresso/f2.pak",
+     "s": 51528
+    },
+    {
+     "p": "espresso/f3.pak",
+     "s": 36488
+    },
+    {
+     "p": "espresso/f4.pak",
+     "s": 38408
+    },
+    {
+     "p": "espresso/f5.pak",
+     "s": 23048
+    },
+    {
+     "p": "espresso/f6.pak",
+     "s": 35208
+    },
+    {
+     "p": "espresso/f7.pak",
+     "s": 35208
+    },
+    {
+     "p": "espresso/f8.pak",
+     "s": 66568
+    },
+    {
+     "p": "espresso/f9.pak",
+     "s": 28128
+    },
+    {
+     "p": "espresso/fish-picker.png",
+     "s": 15562
+    },
+    {
+     "p": "espresso/scenes.png",
+     "s": 99015
+    },
+    {
+     "p": "espresso-ui.js",
+     "s": 8478
+    },
+    {
+     "p": "espresso.lua",
+     "s": 15745
+    },
+    {
+     "p": "fishing.lua",
+     "s": 14701
+    },
+    {
+     "p": "fishing_input.lua",
+     "s": 1441
+    },
+    {
+     "p": "jelly-buddies.lua",
+     "s": 18449
+    },
+    {
+     "p": "line/choices.png",
+     "s": 8826
+    },
+    {
+     "p": "line/j0.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j1.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j10.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j11.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j12.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j13.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j14.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j15.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j2.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j3.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j4.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j5.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j6.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j7.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j8.bmp",
+     "s": 3090
+    },
+    {
+     "p": "line/j9.bmp",
+     "s": 3090
+    },
+    {
+     "p": "main.lua",
+     "s": 12842
+    },
+    {
+     "p": "main.png",
+     "s": 3172
+    },
+    {
+     "p": "microphone.lua",
+     "s": 2467
+    },
+    {
+     "p": "neon.lua",
+     "s": 25203
+    },
+    {
+     "p": "neon.pack",
+     "s": 1757582
+    },
+    {
+     "p": "plants.lua",
+     "s": 2344
+    },
+    {
+     "p": "plume-small.bin",
+     "s": 2284
+    },
+    {
+     "p": "web.lua",
+     "s": 7669
+    },
+    {
+     "p": "x-tail.bin",
+     "s": 728
+    }
+   ]
+  },
+  {
+   "id": "ebook",
+   "dir": "ebook",
+   "name": "E-Book",
+   "name_zh": "電子書",
+   "author": "",
+   "version": "0.4.0",
+   "category": "media",
+   "description": "Low-memory EPUB/TXT reader with browser-side image conversion, illustrated pages, persistent contents and saved progress",
+   "description_zh": "低記憶體 EPUB/TXT 串流閱讀器，支援瀏覽器端圖片轉換、EPUB 插圖、持久目錄和閱讀進度",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要上傳電子書到裝置",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 1302
+    },
+    {
+     "p": "books/README.txt",
+     "s": 577
+    },
+    {
+     "p": "font/18chinese.bin",
+     "s": 1200304
+    },
+    {
+     "p": "font/OFL-NotoSansCJK.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/launcher_ui_ja_16.bin",
+     "s": 233452
+    },
+    {
+     "p": "font/launcher_ui_zh_cn_16.bin",
+     "s": 471576
+    },
+    {
+     "p": "font/launcher_ui_zh_tw_16.bin",
+     "s": 392960
+    },
+    {
+     "p": "main.lua",
+     "s": 1037
+    },
+    {
+     "p": "main.png",
+     "s": 113414
+    },
+    {
+     "p": "reader.lua",
+     "s": 59765
+    },
+    {
+     "p": "web.lua",
+     "s": 37368
+    }
+   ]
+  },
+  {
+   "id": "FluidPendant",
+   "dir": "FluidPendant",
+   "name": "Fluid Pendant",
+   "name_zh": "流體掛件",
+   "author": "wzh",
+   "version": "0.0.4",
+   "category": "media",
+   "description": "Shows time and animated decoration with a dot-matrix fluid effect",
+   "description_zh": "使用點陣流體效果顯示時間與動態裝飾",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要 viper（執行時編譯 C 程式碼），瀏覽器無法執行",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 815
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "font/time_46.bin",
+     "s": 16232
+    },
+    {
+     "p": "main-v2.png",
+     "s": 18407
+    },
+    {
+     "p": "main.lua",
+     "s": 45496
+    },
+    {
+     "p": "main.png",
+     "s": 9928
+    }
+   ]
+  },
+  {
+   "id": "holo_pc_monitor",
+   "dir": "holo_pc_monitor",
+   "name": "PC Monitor",
+   "name_zh": "PC 監控",
+   "author": "",
+   "version": "1.0.5",
+   "category": "tool",
+   "description": "Shows CPU, GPU, memory, temperatures, clocks, fans, and trend charts through AIDA64 RemoteSensor",
+   "description_zh": "透過 AIDA64 RemoteSensor 顯示 CPU、GPU、記憶體、溫度、頻率、風扇與趨勢圖",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要電腦端的監控程式",
+   "files": [
+    {
+     "p": "aida_client.lua",
+     "s": 12757
+    },
+    {
+     "p": "app.info",
+     "s": 1048
+    },
+    {
+     "p": "config.lua",
+     "s": 3313
+    },
+    {
+     "p": "holo-aida-required-metrics.rslcd",
+     "s": 7214
+    },
+    {
+     "p": "holo-aida.rslcd",
+     "s": 7214
+    },
+    {
+     "p": "main.lua",
+     "s": 44204
+    },
+    {
+     "p": "main.png",
+     "s": 24512
+    },
+    {
+     "p": "temperature.lua",
+     "s": 1702
+    },
+    {
+     "p": "web.lua",
+     "s": 26259
+    }
+   ]
+  },
+  {
+   "id": "MatrixRain",
+   "dir": "MatrixRain",
+   "name": "Matrix Rain",
+   "name_zh": "程式碼雨",
+   "author": "wzh",
+   "version": "0.0.1",
+   "category": "media",
+   "description": "Displays a full-screen green code rain effect",
+   "description_zh": "全螢幕顯示綠色字元雨特效",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 678
+    },
+    {
+     "p": "main.lua",
+     "s": 10340
+    },
+    {
+     "p": "main.png",
+     "s": 8889
+    }
+   ]
+  },
+  {
+   "id": "minecraft",
+   "dir": "minecraft",
+   "name": "Minecraft",
+   "name_zh": "Minecraft",
+   "author": "wzh",
+   "version": "1.0.0",
+   "category": "game",
+   "description": "Explore randomly generated islands, remove or place blocks, and save worlds and settings on the SD card",
+   "description_zh": "探索隨機生成的海島，拆除或放置方塊自由建造，地圖與設定儲存在 SD 卡中",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "依賴原生 classicube.so 模組",
+   "files": [
+    {
+     "p": "LICENSE-ClassiCube.txt",
+     "s": 16848
+    },
+    {
+     "p": "app.info",
+     "s": 1163
+    },
+    {
+     "p": "audio/BGM-CREDITS.txt",
+     "s": 907
+    },
+    {
+     "p": "audio/bgm.wav",
+     "s": 1521352
+    },
+    {
+     "p": "audio/classicube.zip",
+     "s": 472468
+    },
+    {
+     "p": "main.lua",
+     "s": 14083
+    },
+    {
+     "p": "main.png",
+     "s": 134269
+    },
+    {
+     "p": "modules/classicube.so",
+     "s": 621128
+    },
+    {
+     "p": "options.txt",
+     "s": 489
+    },
+    {
+     "p": "texpacks/default.zip",
+     "s": 84264
+    }
+   ]
+  },
+  {
+   "id": "mjpeg_player",
+   "dir": "mjpeg_player",
+   "name": "Videos Player",
+   "name_zh": "影片播放器",
+   "author": "jie",
+   "version": "1.2.1",
+   "category": "media",
+   "description": "320×240 MJPEG AVI at 15 or 20 FPS, with firmware JPEG decoding and master volume for WAV audio.",
+   "description_zh": "320×240 MJPEG AVI，支援 15 和 20 FPS。韌體解碼 JPEG，同名 WAV 使用系統音量。",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要 SD 卡上的 AVI 影片",
+   "files": [
+    {
+     "p": "THIRD_PARTY_LICENSES.txt",
+     "s": 257
+    },
+    {
+     "p": "app.info",
+     "s": 1165
+    },
+    {
+     "p": "licenses/GPL-3.0.txt",
+     "s": 35825
+    },
+    {
+     "p": "main.lua",
+     "s": 33057
+    },
+    {
+     "p": "main.png",
+     "s": 5928
+    },
+    {
+     "p": "modules/audio.so",
+     "s": 119948
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    }
+   ]
+  },
+  {
+   "id": "mp3_player",
+   "dir": "mp3_player",
+   "name": "Music",
+   "name_zh": "音樂",
+   "author": "",
+   "version": "1.14",
+   "category": "media",
+   "description": "Plays MP3 and WAV files from /sd/mp3 with lyrics, Web management, and EQ tuning",
+   "description_zh": "播放 /sd/mp3 中的 MP3/WAV，支援歌詞、Web 管理與 EQ 調音",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要 SD 卡上的 MP3 檔與音訊輸出",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 821
+    },
+    {
+     "p": "assets/bg_anime.png",
+     "s": 102267
+    },
+    {
+     "p": "assets/next_small.png",
+     "s": 2404
+    },
+    {
+     "p": "assets/pause_small.png",
+     "s": 2694
+    },
+    {
+     "p": "assets/play_small.png",
+     "s": 2926
+    },
+    {
+     "p": "assets/prev_small.png",
+     "s": 2398
+    },
+    {
+     "p": "effects_defaults.lua",
+     "s": 408
+    },
+    {
+     "p": "font/18chinese.bin",
+     "s": 273796
+    },
+    {
+     "p": "font/msyh_cn_13.bin",
+     "s": 209192
+    },
+    {
+     "p": "main.lua",
+     "s": 86314
+    },
+    {
+     "p": "main.png",
+     "s": 1945
+    },
+    {
+     "p": "modules/audio.so",
+     "s": 109460
+    },
+    {
+     "p": "ui.lua",
+     "s": 18348
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    }
+   ]
+  },
+  {
+   "id": "netease",
+   "dir": "netease",
+   "name": "NetEase Music",
+   "name_zh": "網易雲音樂",
+   "author": "jie",
+   "version": "1.0.3",
+   "category": "media",
+   "description": "QR login, PSRAM MP3 streaming, 5-band EQ and virtual bass",
+   "description_zh": "",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "依賴原生模組與帳號服務",
+   "files": [
+    {
+     "p": "about.lua",
+     "s": 944
+    },
+    {
+     "p": "account.lua",
+     "s": 804
+    },
+    {
+     "p": "app.info",
+     "s": 342
+    },
+    {
+     "p": "boot.bmp",
+     "s": 18498
+    },
+    {
+     "p": "boot_icon.lua",
+     "s": 1118
+    },
+    {
+     "p": "control.html",
+     "s": 23135
+    },
+    {
+     "p": "cover_disk.lua",
+     "s": 7023
+    },
+    {
+     "p": "covers.lua",
+     "s": 7755
+    },
+    {
+     "p": "effects.lua",
+     "s": 1900
+    },
+    {
+     "p": "firmware_gate.lua",
+     "s": 2182
+    },
+    {
+     "p": "font/OFL.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/boot13.bin",
+     "s": 224
+    },
+    {
+     "p": "font/ui13.bin",
+     "s": 349752
+    },
+    {
+     "p": "font/ui16.bin",
+     "s": 436104
+    },
+    {
+     "p": "font/ui18.bin",
+     "s": 273796
+    },
+    {
+     "p": "font/ui24.bin",
+     "s": 823844
+    },
+    {
+     "p": "input.lua",
+     "s": 2579
+    },
+    {
+     "p": "library.lua",
+     "s": 1413
+    },
+    {
+     "p": "library_cache.lua",
+     "s": 4791
+    },
+    {
+     "p": "lyrics.lua",
+     "s": 3038
+    },
+    {
+     "p": "main.lua",
+     "s": 20540
+    },
+    {
+     "p": "main.png",
+     "s": 15131
+    },
+    {
+     "p": "model.lua",
+     "s": 1607
+    },
+    {
+     "p": "modules/ncm_music.so",
+     "s": 225260
+    },
+    {
+     "p": "play_mode.lua",
+     "s": 562
+    },
+    {
+     "p": "player.lua",
+     "s": 5987
+    },
+    {
+     "p": "provider.lua",
+     "s": 9443
+    },
+    {
+     "p": "settings.lua",
+     "s": 302
+    },
+    {
+     "p": "storage.lua",
+     "s": 2066
+    },
+    {
+     "p": "transport.lua",
+     "s": 7534
+    },
+    {
+     "p": "ui.lua",
+     "s": 11070
+    },
+    {
+     "p": "ui_view.lua",
+     "s": 1959
+    },
+    {
+     "p": "url_cache.lua",
+     "s": 3646
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    },
+    {
+     "p": "web.lua",
+     "s": 4609
+    },
+    {
+     "p": "web_list.lua",
+     "s": 1324
+    }
+   ]
+  },
+  {
+   "id": "NixieClock",
+   "dir": "NixieClock",
+   "name": "Holo Clock",
+   "name_zh": "全息時鐘",
+   "author": "",
+   "version": "1.2.2",
+   "category": "clock",
+   "description": "A multi-face desktop clock with weather, lunar phases, memos, fireworks, and classic nixie displays",
+   "description_zh": "融合天氣、月相、備忘錄、煙火動畫與經典輝光管介面的多錶盤桌面時鐘",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 1280
+    },
+    {
+     "p": "assets/colon_on.png",
+     "s": 8546
+    },
+    {
+     "p": "assets/digit_0.png",
+     "s": 12831
+    },
+    {
+     "p": "assets/digit_1.png",
+     "s": 12415
+    },
+    {
+     "p": "assets/digit_2.png",
+     "s": 12436
+    },
+    {
+     "p": "assets/digit_3.png",
+     "s": 11962
+    },
+    {
+     "p": "assets/digit_4.png",
+     "s": 11596
+    },
+    {
+     "p": "assets/digit_5.png",
+     "s": 13280
+    },
+    {
+     "p": "assets/digit_6.png",
+     "s": 12441
+    },
+    {
+     "p": "assets/digit_7.png",
+     "s": 11918
+    },
+    {
+     "p": "assets/digit_8.png",
+     "s": 13174
+    },
+    {
+     "p": "assets/digit_9.png",
+     "s": 12851
+    },
+    {
+     "p": "assets/meridian-ring.png",
+     "s": 18905
+    },
+    {
+     "p": "assets/moon-small-0.png",
+     "s": 11220
+    },
+    {
+     "p": "assets/moon-small-1.png",
+     "s": 11842
+    },
+    {
+     "p": "assets/moon-small-10.png",
+     "s": 15208
+    },
+    {
+     "p": "assets/moon-small-11.png",
+     "s": 14825
+    },
+    {
+     "p": "assets/moon-small-12.png",
+     "s": 13277
+    },
+    {
+     "p": "assets/moon-small-13.png",
+     "s": 12978
+    },
+    {
+     "p": "assets/moon-small-14.png",
+     "s": 12560
+    },
+    {
+     "p": "assets/moon-small-15.png",
+     "s": 11785
+    },
+    {
+     "p": "assets/moon-small-2.png",
+     "s": 12592
+    },
+    {
+     "p": "assets/moon-small-3.png",
+     "s": 13119
+    },
+    {
+     "p": "assets/moon-small-4.png",
+     "s": 13382
+    },
+    {
+     "p": "assets/moon-small-5.png",
+     "s": 14914
+    },
+    {
+     "p": "assets/moon-small-6.png",
+     "s": 15252
+    },
+    {
+     "p": "assets/moon-small-7.png",
+     "s": 15064
+    },
+    {
+     "p": "assets/moon-small-8.png",
+     "s": 14622
+    },
+    {
+     "p": "assets/moon-small-9.png",
+     "s": 15089
+    },
+    {
+     "p": "assets/neon-girl-bg.png",
+     "s": 72694
+    },
+    {
+     "p": "assets/ui/focus-weather.png",
+     "s": 815
+    },
+    {
+     "p": "assets/ui/mini-cloud.png",
+     "s": 1331
+    },
+    {
+     "p": "assets/ui/mini-humidity.png",
+     "s": 1097
+    },
+    {
+     "p": "assets/ui/mini-rain.png",
+     "s": 1387
+    },
+    {
+     "p": "assets/ui/mini-snow.png",
+     "s": 1361
+    },
+    {
+     "p": "assets/ui/mini-storm.png",
+     "s": 1369
+    },
+    {
+     "p": "assets/ui/mini-sun.png",
+     "s": 1331
+    },
+    {
+     "p": "assets/ui/mini-wind.png",
+     "s": 1351
+    },
+    {
+     "p": "assets/ui/pulse-humidity.png",
+     "s": 1129
+    },
+    {
+     "p": "assets/ui/pulse-weather.png",
+     "s": 1306
+    },
+    {
+     "p": "assets/ui/pulse-wind.png",
+     "s": 389
+    },
+    {
+     "p": "assets/ui/terminal-humidity.png",
+     "s": 764
+    },
+    {
+     "p": "assets/ui/terminal-weather.png",
+     "s": 543
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "fireworks.lua",
+     "s": 61147
+    },
+    {
+     "p": "font/OFL-NotoSansCJK.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/time_en_10.bin",
+     "s": 4604
+    },
+    {
+     "p": "font/time_en_11.bin",
+     "s": 4796
+    },
+    {
+     "p": "font/time_en_12.bin",
+     "s": 4876
+    },
+    {
+     "p": "font/time_en_13.bin",
+     "s": 5208
+    },
+    {
+     "p": "font/time_en_14.bin",
+     "s": 5400
+    },
+    {
+     "p": "font/time_en_15.bin",
+     "s": 5476
+    },
+    {
+     "p": "font/time_en_16.bin",
+     "s": 5692
+    },
+    {
+     "p": "font/time_en_20.bin",
+     "s": 6528
+    },
+    {
+     "p": "font/time_en_8.bin",
+     "s": 4256
+    },
+    {
+     "p": "font/time_en_9.bin",
+     "s": 4540
+    },
+    {
+     "p": "font/time_i18n_de_10.bin",
+     "s": 8844
+    },
+    {
+     "p": "font/time_i18n_de_11.bin",
+     "s": 9780
+    },
+    {
+     "p": "font/time_i18n_de_12.bin",
+     "s": 11068
+    },
+    {
+     "p": "font/time_i18n_de_14.bin",
+     "s": 13412
+    },
+    {
+     "p": "font/time_i18n_de_16.bin",
+     "s": 16116
+    },
+    {
+     "p": "font/time_i18n_de_9.bin",
+     "s": 7876
+    },
+    {
+     "p": "font/time_i18n_ja_10.bin",
+     "s": 123404
+    },
+    {
+     "p": "font/time_i18n_ja_11.bin",
+     "s": 139380
+    },
+    {
+     "p": "font/time_i18n_ja_12.bin",
+     "s": 157172
+    },
+    {
+     "p": "font/time_i18n_ja_14.bin",
+     "s": 192984
+    },
+    {
+     "p": "font/time_i18n_ja_16.bin",
+     "s": 234044
+    },
+    {
+     "p": "font/time_i18n_ja_9.bin",
+     "s": 111252
+    },
+    {
+     "p": "font/time_i18n_zh_cn_10.bin",
+     "s": 17312
+    },
+    {
+     "p": "font/time_i18n_zh_cn_11.bin",
+     "s": 214748
+    },
+    {
+     "p": "font/time_i18n_zh_cn_12.bin",
+     "s": 319224
+    },
+    {
+     "p": "font/time_i18n_zh_cn_14.bin",
+     "s": 294124
+    },
+    {
+     "p": "font/time_i18n_zh_cn_16.bin",
+     "s": 9516
+    },
+    {
+     "p": "font/time_i18n_zh_cn_9.bin",
+     "s": 168512
+    },
+    {
+     "p": "font/time_i18n_zh_tw_10.bin",
+     "s": 207456
+    },
+    {
+     "p": "font/time_i18n_zh_tw_11.bin",
+     "s": 235080
+    },
+    {
+     "p": "font/time_i18n_zh_tw_12.bin",
+     "s": 263844
+    },
+    {
+     "p": "font/time_i18n_zh_tw_14.bin",
+     "s": 323504
+    },
+    {
+     "p": "font/time_i18n_zh_tw_16.bin",
+     "s": 393088
+    },
+    {
+     "p": "font/time_i18n_zh_tw_9.bin",
+     "s": 183856
+    },
+    {
+     "p": "font/time_memo_13.bin",
+     "s": 180348
+    },
+    {
+     "p": "font/time_mono_11.bin",
+     "s": 1440
+    },
+    {
+     "p": "font/time_mono_12.bin",
+     "s": 1720
+    },
+    {
+     "p": "font/time_mono_24.bin",
+     "s": 6288
+    },
+    {
+     "p": "font/time_mono_56.bin",
+     "s": 3032
+    },
+    {
+     "p": "font/time_num_28.bin",
+     "s": 1500
+    },
+    {
+     "p": "font/time_num_34.bin",
+     "s": 1872
+    },
+    {
+     "p": "font/time_num_40.bin",
+     "s": 2260
+    },
+    {
+     "p": "font/time_num_42.bin",
+     "s": 2368
+    },
+    {
+     "p": "font/time_num_52.bin",
+     "s": 3260
+    },
+    {
+     "p": "font/time_num_69.bin",
+     "s": 4612
+    },
+    {
+     "p": "font/time_num_72.bin",
+     "s": 4796
+    },
+    {
+     "p": "font/time_ui_10.bin",
+     "s": 15328
+    },
+    {
+     "p": "font/time_ui_11.bin",
+     "s": 16792
+    },
+    {
+     "p": "font/time_ui_12.bin",
+     "s": 18596
+    },
+    {
+     "p": "font/time_ui_14.bin",
+     "s": 22024
+    },
+    {
+     "p": "font/time_ui_8.bin",
+     "s": 12568
+    },
+    {
+     "p": "main.lua",
+     "s": 84990
+    },
+    {
+     "p": "main.png",
+     "s": 24277
+    },
+    {
+     "p": "previews/01.png",
+     "s": 35427
+    },
+    {
+     "p": "previews/02.png",
+     "s": 41175
+    },
+    {
+     "p": "previews/03.png",
+     "s": 82394
+    },
+    {
+     "p": "previews/04.png",
+     "s": 28572
+    },
+    {
+     "p": "previews/05.png",
+     "s": 27199
+    },
+    {
+     "p": "previews/06.png",
+     "s": 27177
+    },
+    {
+     "p": "previews/07.png",
+     "s": 11064
+    },
+    {
+     "p": "previews/08.png",
+     "s": 62614
+    },
+    {
+     "p": "previews/09.png",
+     "s": 307528
+    },
+    {
+     "p": "temperature.lua",
+     "s": 1702
+    }
+   ]
+  },
+  {
+   "id": "pc_mirror",
+   "dir": "pc_mirror",
+   "name": "PC Mirror",
+   "name_zh": "電腦投屏",
+   "author": "jie",
+   "version": "0.0.1",
+   "category": "media",
+   "description": "Mirrors a PC screen to the 320×240 display over LAN WebSocket with built-in Web connection setup",
+   "description_zh": "透過區域網路 WebSocket 將電腦畫面即時投屏到 320×240 螢幕，並提供內建 Web 連線設定",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要電腦端的串流程式",
+   "files": [
+    {
+     "p": "NOTICE.txt",
+     "s": 466
+    },
+    {
+     "p": "app.info",
+     "s": 1113
+    },
+    {
+     "p": "config.json",
+     "s": 166
+    },
+    {
+     "p": "licenses/GPL-3.0.txt",
+     "s": 35149
+    },
+    {
+     "p": "main.html",
+     "s": 35827
+    },
+    {
+     "p": "main.lua",
+     "s": 28713
+    },
+    {
+     "p": "main.png",
+     "s": 12727
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "dir": "photos",
+   "name": "Photos",
+   "name_zh": "照片",
+   "author": "",
+   "version": "0.0.2",
+   "category": "media",
+   "description": "Plays photos stored on the device",
+   "description_zh": "播放裝置中儲存的照片",
+   "entry": "photos.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要 SD 卡上的相片",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 567
+    },
+    {
+     "p": "main.png",
+     "s": 9977
+    },
+    {
+     "p": "photos.lua",
+     "s": 10766
+    }
+   ]
+  },
+  {
+   "id": "plane",
+   "dir": "plane",
+   "name": "Plane",
+   "name_zh": "飛機大戰",
+   "author": "",
+   "version": "0.0.1",
+   "category": "game",
+   "description": "Pilot a plane, dodge bullets, and defeat enemies and bosses",
+   "description_zh": "駕駛飛機閃避彈幕，擊敗敵機與 Boss",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 741
+    },
+    {
+     "p": "assets/e1.bmp",
+     "s": 1034
+    },
+    {
+     "p": "assets/e1.png",
+     "s": 843
+    },
+    {
+     "p": "assets/e2.bmp",
+     "s": 2586
+    },
+    {
+     "p": "assets/e2.png",
+     "s": 1546
+    },
+    {
+     "p": "assets/e3.bmp",
+     "s": 8130
+    },
+    {
+     "p": "assets/e3.png",
+     "s": 4716
+    },
+    {
+     "p": "assets/hp.bmp",
+     "s": 578
+    },
+    {
+     "p": "assets/hp.png",
+     "s": 675
+    },
+    {
+     "p": "assets/imagegen_powerups_sheet.png",
+     "s": 1099610
+    },
+    {
+     "p": "assets/imagegen_shield_powerup.png",
+     "s": 887226
+    },
+    {
+     "p": "assets/imagegen_sprite_sheet.png",
+     "s": 767111
+    },
+    {
+     "p": "assets/m.bmp",
+     "s": 2586
+    },
+    {
+     "p": "assets/m.png",
+     "s": 1294
+    },
+    {
+     "p": "assets/p_laser.bmp",
+     "s": 714
+    },
+    {
+     "p": "assets/p_laser.png",
+     "s": 811
+    },
+    {
+     "p": "assets/p_multi.bmp",
+     "s": 714
+    },
+    {
+     "p": "assets/p_multi.png",
+     "s": 836
+    },
+    {
+     "p": "assets/p_shield.bmp",
+     "s": 714
+    },
+    {
+     "p": "assets/p_shield.png",
+     "s": 807
+    },
+    {
+     "p": "assets/powerup_audit_contact.png",
+     "s": 4089
+    },
+    {
+     "p": "assets/style_audit_contact.png",
+     "s": 13388
+    },
+    {
+     "p": "font/plane_score_30.bin",
+     "s": 9044
+    },
+    {
+     "p": "font/plane_title_22.bin",
+     "s": 6116
+    },
+    {
+     "p": "font/plane_ui_18.bin",
+     "s": 4612
+    },
+    {
+     "p": "main.lua",
+     "s": 56033
+    },
+    {
+     "p": "main.png",
+     "s": 9169
+    }
+   ]
+  },
+  {
+   "id": "qqmusic",
+   "dir": "qqmusic",
+   "name": "QQ Music",
+   "name_zh": "QQ音樂",
+   "author": "jie",
+   "version": "1.0.3",
+   "category": "media",
+   "description": "Unofficial QQ Music client for Cubic: QQ QR login, charts, MP3 and EQ",
+   "description_zh": "",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "依賴原生模組與帳號服務",
+   "files": [
+    {
+     "p": "about.lua",
+     "s": 942
+    },
+    {
+     "p": "app.info",
+     "s": 339
+    },
+    {
+     "p": "boot.bmp",
+     "s": 18498
+    },
+    {
+     "p": "boot_icon.lua",
+     "s": 1118
+    },
+    {
+     "p": "catalog.lua",
+     "s": 3964
+    },
+    {
+     "p": "control.html",
+     "s": 24562
+    },
+    {
+     "p": "cover_disk.lua",
+     "s": 7023
+    },
+    {
+     "p": "covers.lua",
+     "s": 7681
+    },
+    {
+     "p": "effects.lua",
+     "s": 1896
+    },
+    {
+     "p": "firmware_gate.lua",
+     "s": 2182
+    },
+    {
+     "p": "font/OFL.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/boot13.bin",
+     "s": 224
+    },
+    {
+     "p": "font/ui13.bin",
+     "s": 349752
+    },
+    {
+     "p": "font/ui16.bin",
+     "s": 436104
+    },
+    {
+     "p": "input.lua",
+     "s": 2579
+    },
+    {
+     "p": "library.lua",
+     "s": 81
+    },
+    {
+     "p": "login.lua",
+     "s": 11628
+    },
+    {
+     "p": "lyrics.lua",
+     "s": 3038
+    },
+    {
+     "p": "main.lua",
+     "s": 20022
+    },
+    {
+     "p": "main.png",
+     "s": 7523
+    },
+    {
+     "p": "model.lua",
+     "s": 1624
+    },
+    {
+     "p": "modules/qq_music.so",
+     "s": 225532
+    },
+    {
+     "p": "playback.lua",
+     "s": 894
+    },
+    {
+     "p": "player.lua",
+     "s": 5987
+    },
+    {
+     "p": "provider.lua",
+     "s": 16203
+    },
+    {
+     "p": "settings.lua",
+     "s": 303
+    },
+    {
+     "p": "storage.lua",
+     "s": 2220
+    },
+    {
+     "p": "transport.lua",
+     "s": 7534
+    },
+    {
+     "p": "ui.lua",
+     "s": 12149
+    },
+    {
+     "p": "ui_view.lua",
+     "s": 1959
+    },
+    {
+     "p": "url_cache.lua",
+     "s": 3646
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    },
+    {
+     "p": "web.lua",
+     "s": 5360
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "dir": "radio",
+   "name": "Radio",
+   "name_zh": "網路收音機",
+   "author": "",
+   "version": "0.1.5",
+   "category": "media",
+   "description": "45 stations across China, the US and Europe, two-band EQ, multilingual control and station management",
+   "description_zh": "中国、美国、欧洲各 15 个电台，两段EQ、多语言网页控制及电台管理",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "依賴原生 radio.so 模組",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 536
+    },
+    {
+     "p": "catalog.lua",
+     "s": 1102
+    },
+    {
+     "p": "control.html",
+     "s": 24545
+    },
+    {
+     "p": "font/OFL.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/ui13.bin",
+     "s": 349752
+    },
+    {
+     "p": "font/ui18.bin",
+     "s": 273796
+    },
+    {
+     "p": "font/ui24.bin",
+     "s": 823844
+    },
+    {
+     "p": "main.lua",
+     "s": 436
+    },
+    {
+     "p": "main.png",
+     "s": 9395
+    },
+    {
+     "p": "modules/radio.so",
+     "s": 395980
+    },
+    {
+     "p": "protocol.lua",
+     "s": 4111
+    },
+    {
+     "p": "radio.lua",
+     "s": 17155
+    },
+    {
+     "p": "stations.lua",
+     "s": 4931
+    },
+    {
+     "p": "storage.lua",
+     "s": 5941
+    },
+    {
+     "p": "transport.lua",
+     "s": 6315
+    },
+    {
+     "p": "ui.lua",
+     "s": 6844
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "dir": "settings",
+   "name": "Settings",
+   "name_zh": "設定",
+   "author": "",
+   "version": "0.0.4",
+   "category": "tool",
+   "description": "Adjusts Wi-Fi, Bluetooth controllers, and screen brightness",
+   "description_zh": "調整 Wi-Fi、藍牙手把與螢幕亮度",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "裝置設定，網頁版沒有意義",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 791
+    },
+    {
+     "p": "font/OFL-NotoSansCJK.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/build_settings_cn_3000.ps1",
+     "s": 3843
+    },
+    {
+     "p": "font/common_hanzi_3000_unique.txt",
+     "s": 9000
+    },
+    {
+     "p": "font/settings_cn_12_common3000.bin",
+     "s": 135408
+    },
+    {
+     "p": "font/settings_cn_15_used.bin",
+     "s": 6908
+    },
+    {
+     "p": "font/settings_cn_18_used.bin",
+     "s": 8740
+    },
+    {
+     "p": "font/settings_de_12.bin",
+     "s": 3036
+    },
+    {
+     "p": "font/settings_de_15.bin",
+     "s": 3948
+    },
+    {
+     "p": "font/settings_de_18.bin",
+     "s": 4716
+    },
+    {
+     "p": "font/settings_ja_12.bin",
+     "s": 156784
+    },
+    {
+     "p": "font/settings_ja_15.bin",
+     "s": 212496
+    },
+    {
+     "p": "font/settings_ja_18.bin",
+     "s": 274512
+    },
+    {
+     "p": "font/settings_used_cn.txt",
+     "s": 319
+    },
+    {
+     "p": "i18n.lua",
+     "s": 7036
+    },
+    {
+     "p": "main.lua",
+     "s": 45756
+    },
+    {
+     "p": "main.png",
+     "s": 4198
+    }
+   ]
+  },
+  {
+   "id": "Spectrum",
+   "dir": "Spectrum",
+   "name": "Spectrum",
+   "name_zh": "頻譜",
+   "author": "",
+   "version": "0.0.1",
+   "category": "media",
+   "description": "Captures audio and renders a real-time ring spectrum animation",
+   "description_zh": "擷取音訊並顯示環形即時頻譜動畫",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 753
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "fft.lua",
+     "s": 9169
+    },
+    {
+     "p": "main.lua",
+     "s": 1348
+    },
+    {
+     "p": "main.png",
+     "s": 4857
+    },
+    {
+     "p": "ui.lua",
+     "s": 31204
+    }
+   ]
+  },
+  {
+   "id": "videos",
+   "dir": "videos",
+   "name": "GIF Player",
+   "name_zh": "GIF 播放器",
+   "author": "",
+   "version": "1.12",
+   "category": "media",
+   "description": "Plays GIF animations stored on the device",
+   "description_zh": "播放裝置中儲存的 GIF 動圖",
+   "entry": "videos.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "需要 GIF 動畫播放",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 667
+    },
+    {
+     "p": "main.png",
+     "s": 5928
+    },
+    {
+     "p": "videos.lua",
+     "s": 6998
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "dir": "weather",
+   "name": "Weather",
+   "name_zh": "天氣",
+   "author": "",
+   "version": "1.16",
+   "category": "weather",
+   "description": "Shows current weather, time, and a three-day forecast",
+   "description_zh": "顯示目前天氣、時間與三日天氣預報",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "partial",
+   "note": "天氣資料來自裝置雲端服務，網頁版只顯示介面",
+   "files": [
+    {
+     "p": "app.info",
+     "s": 808
+    },
+    {
+     "p": "assets/bg/cloudy.png",
+     "s": 112415
+    },
+    {
+     "p": "assets/bg/fog.png",
+     "s": 97293
+    },
+    {
+     "p": "assets/bg/night.png",
+     "s": 125088
+    },
+    {
+     "p": "assets/bg/partly.png",
+     "s": 133652
+    },
+    {
+     "p": "assets/bg/rain.png",
+     "s": 132126
+    },
+    {
+     "p": "assets/bg/snow.png",
+     "s": 139699
+    },
+    {
+     "p": "assets/bg/storm.png",
+     "s": 116640
+    },
+    {
+     "p": "assets/bg/sunny.png",
+     "s": 109795
+    },
+    {
+     "p": "assets/icons/cloudy.png",
+     "s": 2516
+    },
+    {
+     "p": "assets/icons/fog.png",
+     "s": 2070
+    },
+    {
+     "p": "assets/icons/humidity.png",
+     "s": 2212
+    },
+    {
+     "p": "assets/icons/humidity_sm.png",
+     "s": 742
+    },
+    {
+     "p": "assets/icons/night.png",
+     "s": 2309
+    },
+    {
+     "p": "assets/icons/partly.png",
+     "s": 3069
+    },
+    {
+     "p": "assets/icons/precip.png",
+     "s": 2560
+    },
+    {
+     "p": "assets/icons/precip_sm.png",
+     "s": 857
+    },
+    {
+     "p": "assets/icons/rain.png",
+     "s": 2065
+    },
+    {
+     "p": "assets/icons/set2/100.png",
+     "s": 5120
+    },
+    {
+     "p": "assets/icons/set2/101.png",
+     "s": 6636
+    },
+    {
+     "p": "assets/icons/set2/102.png",
+     "s": 4577
+    },
+    {
+     "p": "assets/icons/set2/103.png",
+     "s": 6161
+    },
+    {
+     "p": "assets/icons/set2/104.png",
+     "s": 5379
+    },
+    {
+     "p": "assets/icons/set2/150.png",
+     "s": 4866
+    },
+    {
+     "p": "assets/icons/set2/153.png",
+     "s": 5890
+    },
+    {
+     "p": "assets/icons/set2/154.png",
+     "s": 5251
+    },
+    {
+     "p": "assets/icons/set2/300.png",
+     "s": 5717
+    },
+    {
+     "p": "assets/icons/set2/301.png",
+     "s": 6076
+    },
+    {
+     "p": "assets/icons/set2/302.png",
+     "s": 5782
+    },
+    {
+     "p": "assets/icons/set2/303.png",
+     "s": 6041
+    },
+    {
+     "p": "assets/icons/set2/304.png",
+     "s": 5998
+    },
+    {
+     "p": "assets/icons/set2/305.png",
+     "s": 4988
+    },
+    {
+     "p": "assets/icons/set2/306.png",
+     "s": 5393
+    },
+    {
+     "p": "assets/icons/set2/307.png",
+     "s": 5659
+    },
+    {
+     "p": "assets/icons/set2/308.png",
+     "s": 1776
+    },
+    {
+     "p": "assets/icons/set2/309.png",
+     "s": 4840
+    },
+    {
+     "p": "assets/icons/set2/310.png",
+     "s": 6039
+    },
+    {
+     "p": "assets/icons/set2/311.png",
+     "s": 6243
+    },
+    {
+     "p": "assets/icons/set2/312.png",
+     "s": 6174
+    },
+    {
+     "p": "assets/icons/set2/313.png",
+     "s": 5556
+    },
+    {
+     "p": "assets/icons/set2/314.png",
+     "s": 5952
+    },
+    {
+     "p": "assets/icons/set2/315.png",
+     "s": 5955
+    },
+    {
+     "p": "assets/icons/set2/316.png",
+     "s": 6243
+    },
+    {
+     "p": "assets/icons/set2/317.png",
+     "s": 6468
+    },
+    {
+     "p": "assets/icons/set2/318.png",
+     "s": 4461
+    },
+    {
+     "p": "assets/icons/set2/350.png",
+     "s": 5784
+    },
+    {
+     "p": "assets/icons/set2/351.png",
+     "s": 5982
+    },
+    {
+     "p": "assets/icons/set2/399.png",
+     "s": 813
+    },
+    {
+     "p": "assets/icons/set2/400.png",
+     "s": 5103
+    },
+    {
+     "p": "assets/icons/set2/401.png",
+     "s": 5223
+    },
+    {
+     "p": "assets/icons/set2/402.png",
+     "s": 5418
+    },
+    {
+     "p": "assets/icons/set2/403.png",
+     "s": 6045
+    },
+    {
+     "p": "assets/icons/set2/404.png",
+     "s": 5365
+    },
+    {
+     "p": "assets/icons/set2/405.png",
+     "s": 2869
+    },
+    {
+     "p": "assets/icons/set2/406.png",
+     "s": 6075
+    },
+    {
+     "p": "assets/icons/set2/407.png",
+     "s": 5844
+    },
+    {
+     "p": "assets/icons/set2/408.png",
+     "s": 5789
+    },
+    {
+     "p": "assets/icons/set2/409.png",
+     "s": 6063
+    },
+    {
+     "p": "assets/icons/set2/410.png",
+     "s": 6461
+    },
+    {
+     "p": "assets/icons/set2/456.png",
+     "s": 5985
+    },
+    {
+     "p": "assets/icons/set2/457.png",
+     "s": 5787
+    },
+    {
+     "p": "assets/icons/set2/499.png",
+     "s": 716
+    },
+    {
+     "p": "assets/icons/set2/500.png",
+     "s": 3327
+    },
+    {
+     "p": "assets/icons/set2/501.png",
+     "s": 5131
+    },
+    {
+     "p": "assets/icons/set2/502.png",
+     "s": 2684
+    },
+    {
+     "p": "assets/icons/set2/503.png",
+     "s": 3951
+    },
+    {
+     "p": "assets/icons/set2/504.png",
+     "s": 2051
+    },
+    {
+     "p": "assets/icons/set2/507.png",
+     "s": 3808
+    },
+    {
+     "p": "assets/icons/set2/508.png",
+     "s": 5507
+    },
+    {
+     "p": "assets/icons/set2/509.png",
+     "s": 6208
+    },
+    {
+     "p": "assets/icons/set2/510.png",
+     "s": 6999
+    },
+    {
+     "p": "assets/icons/set2/511.png",
+     "s": 3042
+    },
+    {
+     "p": "assets/icons/set2/512.png",
+     "s": 3412
+    },
+    {
+     "p": "assets/icons/set2/513.png",
+     "s": 3577
+    },
+    {
+     "p": "assets/icons/set2/514.png",
+     "s": 7778
+    },
+    {
+     "p": "assets/icons/set2/515.png",
+     "s": 7632
+    },
+    {
+     "p": "assets/icons/set2/900.png",
+     "s": 1359
+    },
+    {
+     "p": "assets/icons/set2/901.png",
+     "s": 1293
+    },
+    {
+     "p": "assets/icons/set2/999.png",
+     "s": 1704
+    },
+    {
+     "p": "assets/icons/set2/LICENSE",
+     "s": 444
+    },
+    {
+     "p": "assets/icons/snow.png",
+     "s": 2286
+    },
+    {
+     "p": "assets/icons/storm.png",
+     "s": 2776
+    },
+    {
+     "p": "assets/icons/sunny.png",
+     "s": 2469
+    },
+    {
+     "p": "assets/icons/wind.png",
+     "s": 1531
+    },
+    {
+     "p": "assets/icons/wind_sm.png",
+     "s": 584
+    },
+    {
+     "p": "clock_format.lua",
+     "s": 1775
+    },
+    {
+     "p": "font/18chinese.bin",
+     "s": 111656
+    },
+    {
+     "p": "font/OFL-NotoSansCJK.txt",
+     "s": 4301
+    },
+    {
+     "p": "font/bahnschrift_bold_64.bin",
+     "s": 23944
+    },
+    {
+     "p": "font/inter_semibold_36.bin",
+     "s": 16752
+    },
+    {
+     "p": "font/weather_num_28.bin",
+     "s": 8316
+    },
+    {
+     "p": "font/weather_temp_34.bin",
+     "s": 11376
+    },
+    {
+     "p": "font/weather_time_40.bin",
+     "s": 13772
+    },
+    {
+     "p": "font/weather_tiny_10.bin",
+     "s": 5624
+    },
+    {
+     "p": "font/weather_ui_12.bin",
+     "s": 6456
+    },
+    {
+     "p": "font/weather_ui_16.bin",
+     "s": 4500
+    },
+    {
+     "p": "font/weather_ui_de_12.bin",
+     "s": 3036
+    },
+    {
+     "p": "font/weather_ui_de_16.bin",
+     "s": 4140
+    },
+    {
+     "p": "font/weather_ui_ja_12.bin",
+     "s": 156784
+    },
+    {
+     "p": "font/weather_ui_ja_16.bin",
+     "s": 233452
+    },
+    {
+     "p": "font/weather_ui_zh_cn_12.bin",
+     "s": 316876
+    },
+    {
+     "p": "font/weather_ui_zh_cn_16.bin",
+     "s": 471576
+    },
+    {
+     "p": "font/weather_ui_zh_tw_12.bin",
+     "s": 263756
+    },
+    {
+     "p": "font/weather_ui_zh_tw_16.bin",
+     "s": 392960
+    },
+    {
+     "p": "main.lua",
+     "s": 73470
+    },
+    {
+     "p": "main.png",
+     "s": 5795
+    },
+    {
+     "p": "temperature.lua",
+     "s": 1702
+    }
+   ]
+  },
+  {
+   "id": "wifi_guide",
+   "dir": "wifi_guide",
+   "name": "WiFi Setup",
+   "name_zh": "WiFi 配網",
+   "author": "",
+   "version": "2.2.3",
+   "category": "tool",
+   "description": "Supports device hotspot and PC USB serial provisioning, then shows device controls after connection",
+   "description_zh": "支援裝置熱點與電腦 USB 序列埠兩種配網方式，並在連線後顯示裝置控制入口",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "unsupported",
+   "note": "裝置 Wi-Fi 設定，網頁版沒有意義",
+   "files": [
+    {
+     "p": "README.md",
+     "s": 3993
+    },
+    {
+     "p": "app.info",
+     "s": 1125
+    },
+    {
+     "p": "assets/success-title.png",
+     "s": 1565
+    },
+    {
+     "p": "assets/wifi-guide-ios.png",
+     "s": 19124
+    },
+    {
+     "p": "font/18chinese.bin",
+     "s": 952
+    },
+    {
+     "p": "font/msyh_cn_13.bin",
+     "s": 209192
+    },
+    {
+     "p": "font/ui_cn_13.bin",
+     "s": 6476
+    },
+    {
+     "p": "main-en.html",
+     "s": 4436
+    },
+    {
+     "p": "main.html",
+     "s": 4448
+    },
+    {
+     "p": "main.lua",
+     "s": 51523
+    },
+    {
+     "p": "main.png",
+     "s": 67327
+    },
+    {
+     "p": "preview.html",
+     "s": 2268
+    },
+    {
+     "p": "success-en.html",
+     "s": 4553
+    },
+    {
+     "p": "success.html",
+     "s": 4562
+    }
+   ]
+  },
+  {
+   "id": "winter_scene",
+   "dir": "winter_scene",
+   "name": "Winter TV",
+   "name_zh": "冬夜小電視",
+   "author": "大潛",
+   "version": "1.2.1",
+   "category": "game",
+   "description": "Watch snow drift past a silver Christmas tree. Launch fireworks from your phone or let them play automatically.",
+   "description_zh": "銀白聖誕樹下雪花紛飛，煙火從兩側升空。可用手機單發、五連發或設定自動施放頻率。",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "ok",
+   "note": "",
+   "files": [
+    {
+     "p": "LICENSE",
+     "s": 1070
+    },
+    {
+     "p": "app.info",
+     "s": 1463
+    },
+    {
+     "p": "control.html",
+     "s": 11257
+    },
+    {
+     "p": "main.lua",
+     "s": 24729
+    },
+    {
+     "p": "main.png",
+     "s": 991
+    }
+   ]
+  },
+  {
+   "id": "xiaozhi",
+   "dir": "xiaozhi",
+   "name": "Xiaozhi",
+   "name_zh": "小智",
+   "author": "",
+   "version": "1.4.1",
+   "category": "tool",
+   "description": "Connects to official or self-hosted Xiaozhi servers with voice chat, device MCP, and emoji UI",
+   "description_zh": "連接官方或自架小智伺服器，支援語音對話、裝置 MCP 與表情介面",
+   "entry": "main.lua",
+   "icon": "main.png",
+   "status": "partial",
+   "note": "語音助理需要裝置麥克風與雲端，只顯示介面",
+   "files": [
+    {
+     "p": "ESP-SR-LICENSE.txt",
+     "s": 1184
+    },
+    {
+     "p": "MODE.md",
+     "s": 427
+    },
+    {
+     "p": "README.md",
+     "s": 4101
+    },
+    {
+     "p": "activation.lua",
+     "s": 12713
+    },
+    {
+     "p": "app.info",
+     "s": 988
+    },
+    {
+     "p": "assets/emojis/gif/angry.gif",
+     "s": 52979
+    },
+    {
+     "p": "assets/emojis/gif/confident.gif",
+     "s": 54539
+    },
+    {
+     "p": "assets/emojis/gif/confused.gif",
+     "s": 88918
+    },
+    {
+     "p": "assets/emojis/gif/cool.gif",
+     "s": 75775
+    },
+    {
+     "p": "assets/emojis/gif/crying.gif",
+     "s": 87105
+    },
+    {
+     "p": "assets/emojis/gif/delicious.gif",
+     "s": 79049
+    },
+    {
+     "p": "assets/emojis/gif/embarrassed.gif",
+     "s": 74578
+    },
+    {
+     "p": "assets/emojis/gif/funny.gif",
+     "s": 92668
+    },
+    {
+     "p": "assets/emojis/gif/happy.gif",
+     "s": 65999
+    },
+    {
+     "p": "assets/emojis/gif/kissy.gif",
+     "s": 79300
+    },
+    {
+     "p": "assets/emojis/gif/laughing.gif",
+     "s": 148306
+    },
+    {
+     "p": "assets/emojis/gif/loving.gif",
+     "s": 73909
+    },
+    {
+     "p": "assets/emojis/gif/neutral.gif",
+     "s": 16167
+    },
+    {
+     "p": "assets/emojis/gif/relaxed.gif",
+     "s": 97424
+    },
+    {
+     "p": "assets/emojis/gif/sad.gif",
+     "s": 73509
+    },
+    {
+     "p": "assets/emojis/gif/shocked.gif",
+     "s": 81694
+    },
+    {
+     "p": "assets/emojis/gif/silly.gif",
+     "s": 57630
+    },
+    {
+     "p": "assets/emojis/gif/sleepy.gif",
+     "s": 90787
+    },
+    {
+     "p": "assets/emojis/gif/surprised.gif",
+     "s": 35788
+    },
+    {
+     "p": "assets/emojis/gif/thinking.gif",
+     "s": 94395
+    },
+    {
+     "p": "assets/emojis/gif/winking.gif",
+     "s": 69785
+    },
+    {
+     "p": "assets/emojis/png/angry.png",
+     "s": 2451
+    },
+    {
+     "p": "assets/emojis/png/confident.png",
+     "s": 2555
+    },
+    {
+     "p": "assets/emojis/png/confused.png",
+     "s": 2643
+    },
+    {
+     "p": "assets/emojis/png/cool.png",
+     "s": 2503
+    },
+    {
+     "p": "assets/emojis/png/crying.png",
+     "s": 3115
+    },
+    {
+     "p": "assets/emojis/png/delicious.png",
+     "s": 2669
+    },
+    {
+     "p": "assets/emojis/png/embarrassed.png",
+     "s": 3385
+    },
+    {
+     "p": "assets/emojis/png/funny.png",
+     "s": 3615
+    },
+    {
+     "p": "assets/emojis/png/happy.png",
+     "s": 2123
+    },
+    {
+     "p": "assets/emojis/png/kissy.png",
+     "s": 3193
+    },
+    {
+     "p": "assets/emojis/png/laughing.png",
+     "s": 3097
+    },
+    {
+     "p": "assets/emojis/png/loving.png",
+     "s": 2546
+    },
+    {
+     "p": "assets/emojis/png/neutral.png",
+     "s": 1728
+    },
+    {
+     "p": "assets/emojis/png/relaxed.png",
+     "s": 2603
+    },
+    {
+     "p": "assets/emojis/png/sad.png",
+     "s": 2402
+    },
+    {
+     "p": "assets/emojis/png/shocked.png",
+     "s": 3377
+    },
+    {
+     "p": "assets/emojis/png/silly.png",
+     "s": 2924
+    },
+    {
+     "p": "assets/emojis/png/sleepy.png",
+     "s": 3041
+    },
+    {
+     "p": "assets/emojis/png/surprised.png",
+     "s": 2493
+    },
+    {
+     "p": "assets/emojis/png/thinking.png",
+     "s": 2893
+    },
+    {
+     "p": "assets/emojis/png/winking.png",
+     "s": 2672
+    },
+    {
+     "p": "assets/fonts/font_puhui_common_20_4.bin",
+     "s": 1240332
+    },
+    {
+     "p": "assets/fonts/noto_sans_sc_medium_16_2bpp_common4000.bin",
+     "s": 290964
+    },
+    {
+     "p": "assets/fonts/xiaozhi_common3500_16.bin",
+     "s": 239984
+    },
+    {
+     "p": "audio.lua",
+     "s": 8921
+    },
+    {
+     "p": "config.example.json",
+     "s": 618
+    },
+    {
+     "p": "config.lua",
+     "s": 8193
+    },
+    {
+     "p": "i18n.lua",
+     "s": 7556
+    },
+    {
+     "p": "identity.lua",
+     "s": 4262
+    },
+    {
+     "p": "indicator.lua",
+     "s": 2089
+    },
+    {
+     "p": "main.lua",
+     "s": 1955
+    },
+    {
+     "p": "main.png",
+     "s": 4572
+    },
+    {
+     "p": "mcp/device.lua",
+     "s": 22888
+    },
+    {
+     "p": "mcp/memo.lua",
+     "s": 10440
+    },
+    {
+     "p": "mcp.lua",
+     "s": 8345
+    },
+    {
+     "p": "mic_diag.lua",
+     "s": 6886
+    },
+    {
+     "p": "playback_queue.lua",
+     "s": 982
+    },
+    {
+     "p": "playback_session.lua",
+     "s": 3770
+    },
+    {
+     "p": "preferences.lua",
+     "s": 1096
+    },
+    {
+     "p": "protocol.lua",
+     "s": 14905
+    },
+    {
+     "p": "runtime.lua",
+     "s": 32927
+    },
+    {
+     "p": "settings.html",
+     "s": 22855
+    },
+    {
+     "p": "settings_controller.lua",
+     "s": 6902
+    },
+    {
+     "p": "state.lua",
+     "s": 1960
+    },
+    {
+     "p": "store.lua",
+     "s": 7692
+    },
+    {
+     "p": "ui/driver.lua",
+     "s": 7496
+    },
+    {
+     "p": "ui/headless.lua",
+     "s": 560
+    },
+    {
+     "p": "ui/subtitle.lua",
+     "s": 35663
+    },
+    {
+     "p": "ui/wechat.lua",
+     "s": 35551
+    },
+    {
+     "p": "ui.lua",
+     "s": 92
+    },
+    {
+     "p": "ui_ipc.lua",
+     "s": 11430
+    },
+    {
+     "p": "volume.lua",
+     "s": 2842
+    },
+    {
+     "p": "wake/wn9s_hiesp/_MODEL_INFO_",
+     "s": 38
+    },
+    {
+     "p": "wake/wn9s_hiesp/wn9_data",
+     "s": 124545
+    },
+    {
+     "p": "wake/wn9s_hiesp/wn9_index",
+     "s": 1200
+    },
+    {
+     "p": "wake/wn9s_nihaoxiaozhi/_MODEL_INFO_",
+     "s": 46
+    },
+    {
+     "p": "wake/wn9s_nihaoxiaozhi/wn9_data",
+     "s": 124545
+    },
+    {
+     "p": "wake/wn9s_nihaoxiaozhi/wn9_index",
+     "s": 1200
+    },
+    {
+     "p": "wake.so",
+     "s": 154912
+    },
+    {
+     "p": "web.lua",
+     "s": 5463
+    },
+    {
+     "p": "xiaozhi.so",
+     "s": 216924
+    }
+   ]
+  }
+ ]
+}

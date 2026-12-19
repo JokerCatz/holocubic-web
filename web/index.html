@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0f14">
+<title>HoloCubic Web Player (unofficial)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="list-view">
+  <header><h1>HoloCubic Web Player</h1><p class="sub">非官方網頁模擬器 · Unofficial browser emulator</p></header>
+  <div id="apps" class="grid"></div>
+  <label class="toggle"><input type="checkbox" id="show-all"> 顯示尚未支援的應用 / show unsupported</label>
+  <footer>
+    <p>應用內容（程式碼與圖片）版權屬 <a href="https://clocteck.com/">ClocTeck</a> 與各作者，
+    執行時直接從 <a id="src-link" href="https://github.com/clocteck/holocubic-apps">clocteck/holocubic-apps</a> 載入，本站不保存副本。</p>
+    <p>Apps are © their authors; code and assets are loaded at runtime from the original repository. This site stores no copies.</p>
+  </footer>
+</main>
+<section id="play-view" hidden>
+  <div class="bar"><button id="back">‹ 返回</button><span id="title"></span><button id="tilt" title="Tilt / 傾斜">⟲ 傾斜</button></div>
+  <div id="stage"><canvas id="screen" width="320" height="240"></canvas><div id="loading"></div></div>
+  <div id="err" hidden></div>
+  <div class="pad">
+    <button class="k" data-k="3" id="k-up">▲</button>
+    <button class="k" data-k="1" id="k-left">◀</button>
+    <button class="k home" data-k="5" id="k-home">HOME</button>
+    <button class="k" data-k="2" id="k-right">▶</button>
+    <button class="k" data-k="4" id="k-down">▼</button>
+  </div>
+  <p class="hint">滑動畫面＝方向鍵 · 點一下＝HOME · 長按 HOME＝長按 · 鍵盤：方向鍵/WASD、Enter/Space</p>
+</section>
+<script src="vendor/wasmoon.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

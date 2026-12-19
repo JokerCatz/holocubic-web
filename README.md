@@ -1,0 +1,16 @@
+# HoloCubic Web Player (unofficial)
+
+Runs apps from [clocteck/holocubic-apps](https://github.com/clocteck/holocubic-apps) in a phone browser.
+A static page (GitHub Pages compatible): Lua 5.4 in WebAssembly ([wasmoon](https://github.com/ceifa/wasmoon), MIT) plus
+our own implementation of the `lv_*` / `tmr` / `key` / `file` / ... API, written from the public API docs.
+
+**This repo contains no code or assets from holocubic-apps.** `web/apps.json` holds metadata only (names, file paths).
+App code and images are fetched at runtime from the original repository (`?src=` overrides the base URL).
+The original repository has no license; all rights belong to ClocTeck and the app authors. Remove on request.
+
+## Dev
+    npm i
+    node tools/gen-apps.mjs ../holocubic-apps web/apps.json   # regenerate metadata (keeps status/note)
+    node tools/serve.mjs ../holocubic-apps 8137               # serves web/ and the local clone at /src/
+    # open http://localhost:8137/?src=/src/
+    node tools/smoke.mjs [ids...]                             # headless Chrome smoke test; LONG=12 for a soak run
