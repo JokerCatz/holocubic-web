@@ -18,7 +18,7 @@ for (const a of apps) {
   const pageErrors = []; page.on('pageerror', e => pageErrors.push(e.message));
   const r = { id: a.id };
   try {
-    await page.goto(`${url}?src=/src/&app=${encodeURIComponent(a.id)}${VARIANT ? '&variant=' + VARIANT : ''}`, { waitUntil: 'load', timeout: 20000 });
+    await page.goto(`${url}?${process.env.NOSRC ? '' : 'src=/src/&'}app=${encodeURIComponent(a.id)}${VARIANT ? '&variant=' + VARIANT : ''}`, { waitUntil: 'load', timeout: 20000 });
     await page.waitForFunction(() => window.__hc && window.__hc.rt.running, { timeout: 25000 });
     await new Promise(r => setTimeout(r, 2500));
     const s1 = await page.evaluate(sample);

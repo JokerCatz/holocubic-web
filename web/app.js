@@ -47,7 +47,7 @@ async function play(id, variant) {
   $('#list-view').hidden = true; $('#play-view').hidden = false;
   $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
   const cr = $('#credit'); cr.textContent = '';
-  cr.append(`原作：${a.author || 'ClocTeck'}${a.license ? ' · ' + a.license : ''}${a.credit ? ' · ' + a.credit : ''} · `);
+  cr.append(`原作：${a.author || 'ClocTeck'}${' · ' + (a.license || '原作未標示授權')}${a.credit ? ' · ' + a.credit : ''} · `);
   cr.append(Object.assign(document.createElement('a'), { href: `${data.source}/tree/main/${encodeURIComponent(a.dir)}`, textContent: '原始碼', target: '_blank', rel: 'noopener' }));
   const ld = $('#loading');
   ld.textContent = '載入中…';

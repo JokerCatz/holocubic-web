@@ -8,6 +8,13 @@ our own implementation of the `lv_*` / `tmr` / `key` / `file` / ... API, written
 App code and images are fetched at runtime from the original repository (`?src=` overrides the base URL).
 The original repository has no license; all rights belong to ClocTeck and the app authors. Remove on request.
 
+## Licenses
+- This repository's own code (emulator, shims, page): MIT, see `LICENSE`.
+- `web/vendor/`: [wasmoon](https://github.com/ceifa/wasmoon) (MIT, bundles Lua 5.4, MIT), see `web/vendor/LICENSE-wasmoon.txt`.
+- Apps and their assets are **not** part of this repository. They keep the licenses of their authors, shown on each app's page
+  (e.g. CyberAquarium GPL-3.0, with art by mochimochi-man under MIT; afterglow and winter_scene MIT).
+  Apps whose author states no license are marked as such. They are loaded from the original repository at runtime, never copied here.
+
 ## Scope
 Faithful to the original project: we run the original apps unmodified and support whatever the original API documents.
 Apps that need hardware or native code (viper, `.so` modules, I2S audio, companion PC programs) are listed as unsupported rather than rewritten.
