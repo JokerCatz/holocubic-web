@@ -1,0 +1,39 @@
+{
+  "CyberAquarium": {
+    "lazy": [
+      "espresso",
+      "chibi",
+      "line"
+    ],
+    "variants": [
+      {
+        "id": "ascii",
+        "label": "ASCII 線條",
+        "remove": [
+          "settings.0.json",
+          "settings.1.json"
+        ],
+        "prefetch": [
+          "line"
+        ]
+      },
+      {
+        "id": "reef",
+        "label": "寫實珊瑚礁 (Espresso)",
+        "pre": "local d = \"/sd/apps/CyberAquarium\"; local A = dofile(d .. \"/aquarium.lua\"); local c = {}; for k, v in pairs(A.defaults) do c[k] = v end; c.style = 2; A.apply_presets(c); file.putcontents(d .. \"/settings.0.json\", sjson.encode({ revision = 2, config = c })); file.remove(d .. \"/settings.1.json\")",
+        "prefetch": [
+          "espresso"
+        ]
+      },
+      {
+        "id": "chibi",
+        "label": "Q 版小魚 (Chibi)",
+        "pre": "local d = \"/sd/apps/CyberAquarium\"; local A = dofile(d .. \"/aquarium.lua\"); local c = {}; for k, v in pairs(A.defaults) do c[k] = v end; c.style = 3; A.apply_presets(c); file.putcontents(d .. \"/settings.0.json\", sjson.encode({ revision = 2, config = c })); file.remove(d .. \"/settings.1.json\")",
+        "prefetch": [
+          "chibi"
+        ]
+      }
+    ],
+    "credit": "美術：mochimochi-man (MIT) · ASCII 魚靈感：POWER-PILL/ASCII-Aquarium、Asciiquarium"
+  }
+}

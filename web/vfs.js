@@ -2,8 +2,15 @@
 // Writes go to an in-memory overlay persisted in localStorage.
 const IMG = /\.(png|jpe?g|bmp|gif|webp)$/i;
 const TEXT = /\.(lua|json|txt|cfg|ini|csv|info|md)$/i;
+const BIN_PREFETCH = /\.(pak|bin)$/i;          // sprite packs / fonts-like blobs, prefetched when small
 const MAX_TEXT = 400 * 1024;
 const MAX_IMG = 3 * 1024 * 1024;
+
+export function toB64(u) {
+  let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+export function fromB64(b) { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 
 export class VFS {
   constructor(base) {
@@ -26,7 +33,7 @@ export class VFS {
     this.dirs = new Set();
     for (const p of this.manifest.keys()) { let d = p; while ((d = d.slice(0, d.lastIndexOf('/'))) && d.length >= this.root.length) this.dirs.add(d); }
     this.dirs.add(this.root);
-    this.cache.clear();
+    this.cache.clear(); this.bcache = new Map();
   }
 
   norm(p) {
@@ -42,12 +49,17 @@ export class VFS {
     return this.base + encodeURIComponent(this.app.dir) + '/package/' + rel.split('/').map(encodeURIComponent).join('/');
   }
 
-  async prefetch(onProgress) {
+  // include: extra directories (relative to the package) that are normally lazy but wanted for this variant
+  async prefetch(onProgress, include = []) {
     const imgs = new Map();
     const jobs = [];
+    const lazy = (this.app.lazy || []).map(d => `${this.root}/${d}/`.toLowerCase());
+    const want = include.map(d => `${this.root}/${d}/`.toLowerCase());
     for (const [p, size] of this.manifest) {
+      if (lazy.some(l => p.startsWith(l)) && !want.some(w => p.startsWith(w))) continue;
       if (IMG.test(p) && size <= MAX_IMG) jobs.push({ p, kind: 'img' });
       else if (TEXT.test(p) && size <= MAX_TEXT) jobs.push({ p, kind: 'text' });
+      else if (BIN_PREFETCH.test(p) && size <= MAX_TEXT) jobs.push({ p, kind: 'bin' });
     }
     let done = 0;
     const run = async (j) => {
@@ -56,6 +68,7 @@ export class VFS {
         if (!r.ok) throw new Error(r.status);
         this.stats.netAsync++;
         if (j.kind === 'text') { const t = await r.text(); this.stats.bytes += t.length; this.cache.set(j.p, t); }
+        else if (j.kind === 'bin') { const u = new Uint8Array(await r.arrayBuffer()); this.stats.bytes += u.length; this.bcache.set(j.p, toB64(u)); }
         else { const b = await r.blob(); this.stats.bytes += b.size; imgs.set(j.p, await createImageBitmap(b)); }
       } catch (e) { this.stats.failed.push(j.p + ': ' + e.message); }
       onProgress?.(++done, jobs.length);
@@ -63,6 +76,23 @@ export class VFS {
     const q = [...jobs];
     await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) await run(q.shift()); }));
     return imgs;
+  }
+
+  // Binary-safe read: returns base64 (JS<->Lua strings are UTF-8, so raw bytes cannot cross the boundary directly).
+  readB64(p) {
+    p = this.norm(p);
+    if (this.removed.has(p)) return undefined;
+    if (this.overlay.has(p)) return toB64(new TextEncoder().encode(this.overlay.get(p)));
+    if (this.bcache.has(p)) return this.bcache.get(p);
+    if (!this.manifest.has(p)) return undefined;
+    try {
+      const x = new XMLHttpRequest(); x.open('GET', this.url(p), false); x.overrideMimeType('text/plain; charset=x-user-defined'); x.send();
+      this.stats.netSync++;
+      if (x.status !== 200) return undefined;
+      const t = x.responseText, u = new Uint8Array(t.length);
+      for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i) & 255;
+      const b = toB64(u); this.bcache.set(p, b); return b;
+    } catch (e) { this.stats.failed.push(p + ': ' + e.message); return undefined; }
   }
 
   exists(p) { p = this.norm(p); return !this.removed.has(p) && (this.overlay.has(p) || this.manifest.has(p) || this.dirs.has(p) || p === '/sd' || p === '/sd/apps'); }

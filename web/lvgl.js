@@ -377,8 +377,21 @@ export class Scene {
     A.lv_canvas_blur_hor = A.lv_canvas_blur_ver = blur;
     A.lv_snapshot_take = (id) => { const n = S.get(id); if (!n) return null; const [w, h] = S.size(n);
       const cv = document.createElement('canvas'); cv.width = Math.max(1, w); cv.height = Math.max(1, h);
-      const cx = cv.getContext('2d'); const cp = n.parent; n.parent = null; S.drawNode(cx, n, 0, 0, 1); n.parent = cp;
+      const cx = cv.getContext('2d'); const cp = n.parent, ch = n.hidden; n.parent = null; n.hidden = false; S.drawNode(cx, n, 0, 0, 1); n.parent = cp; n.hidden = ch;
       const sid = S.nextSnap++; S.snaps.set(sid, cv); return sid; };
+    A.lv_img_load_bmp565 = (path) => { const im = S.images.get(S.resolveSrc(path)); if (!im) return undefined; const sid = S.nextSnap++; S.snaps.set(sid, im); return sid; };
+    // RGB565 blit. Data arrives base64-encoded (see prelude). Chroma-keyed canvases treat 0x0000 as transparent.
+    A.lv_canvas_blit_b64 = (id, x, y, w, h, b64, offset, stride, be, swap) => {
+      const n = C(id); if (!n || !b64) return; const bin = atob(b64); const keyed = n.fmt === CONSTANTS.LV_IMG_CF_TRUE_COLOR_CHROMA_KEYED;
+      const img = n.cx.createImageData(w, h); const d = img.data; const rowBytes = stride || w * 2;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const o = (offset || 0) + j * rowBytes + i * 2; if (o + 1 >= bin.length) continue;
+        const a = bin.charCodeAt(o), b = bin.charCodeAt(o + 1); const v = be ? (a << 8) | b : a | (b << 8);
+        let r = (v >> 11) & 31, g = (v >> 5) & 63, bl = v & 31; if (swap) [r, bl] = [bl, r];
+        const q = (j * w + i) * 4; d[q] = (r << 3) | (r >> 2); d[q + 1] = (g << 2) | (g >> 4); d[q + 2] = (bl << 3) | (bl >> 2); d[q + 3] = keyed && v === 0 ? 0 : 255;
+      }
+      n.cx.putImageData(img, x, y);
+    };
     A.lv_snapshot_free = (sid) => { S.snaps.delete(sid); };
     return A;
   }

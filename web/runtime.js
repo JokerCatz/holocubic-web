@@ -14,7 +14,7 @@ export class Runtime {
   }
   resetDiag() { this.diag = { errors: [], logs: [], missing: {}, frames: 0 }; this.scene.missing = this.diag.missing; }
 
-  async launch(id, onProgress) {
+  async launch(id, onProgress, variant) {
     this.stop();
     const app = this.apps.find(a => a.id === id);
     if (!app) throw new Error('unknown app ' + id);
@@ -22,7 +22,10 @@ export class Runtime {
     this.resetDiag(); this.scene.reset();
     this.vfs.mount(app);
     this.vfs.stats = { netSync: 0, netAsync: 0, bytes: 0, failed: [] };
-    this.scene.setImages(await this.vfs.prefetch(onProgress));
+    const v = (app.variants || []).find(x => x.id === variant) || (app.variants || [])[0];
+    for (const [f, text] of Object.entries(v?.files || {})) this.vfs.write(`/sd/apps/${app.id}/${f}`, text);   // per-variant settings seed (our own metadata)
+    for (const f of v?.remove || []) this.vfs.remove(`/sd/apps/${app.id}/${f}`);
+    this.scene.setImages(await this.vfs.prefetch(onProgress, v?.prefetch || []));
     if (token !== this.token) return;
     this.app = app;
     const lua = this.lua = await this.factory.createEngine();
@@ -37,6 +40,7 @@ export class Runtime {
     set('exit', () => queueMicrotask(() => { if (alive()) this.onExit?.(); }));
     set('launch', (id2) => queueMicrotask(() => { if (alive()) this.onLaunch?.(id2); }));
     set('read', (p) => this.vfs.read(p));
+    set('readb64', (p) => this.vfs.readB64(p));
     set('write', (p, s) => this.vfs.write(p, s));
     set('exists', (p) => this.vfs.exists(p));
     set('stat', (p) => this.vfs.stat(p));
@@ -64,6 +68,7 @@ export class Runtime {
     this.t0 = performance.now();
     try {
       await lua.doString(await (await fetch(new URL('./prelude.lua', import.meta.url))).text());
+      if (v?.pre) await lua.doString(v.pre);          // variant hook: seeds the app's own settings via its own modules
       this.running = true;
       this.loop(token);
       await lua.doString(`__run("/sd/apps/${app.id}/${app.entry}")`);

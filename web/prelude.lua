@@ -2,7 +2,7 @@
 -- Written from the public API docs; not derived from firmware source.
 local J = {}
 for _, k in ipairs{ "log", "report", "missing", "now", "tmr_start", "tmr_stop", "exit", "launch", "read", "write", "exists", "stat",
-                    "listdir", "remove", "rename", "localtime", "epoch2cal", "http", "rand_seed" } do
+                    "listdir", "remove", "rename", "readb64", "localtime", "epoch2cal", "http", "rand_seed" } do
   J[k] = _G["__js_" .. k]; _G["__js_" .. k] = nil
 end
 local APP = __APP; __APP = nil          -- { id, dir, entry, name }
@@ -165,10 +165,67 @@ function time.getlocal() return jd(J.localtime()) end
 function time.epoch2cal(sec) return jd(J.epoch2cal(sec)) end
 function time.ntpenabled() return true end
 
+-- ---------------------------------------------------------------- binary transport (base64) + file
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local b64dec_t = {}
+for i = 1, 64 do b64dec_t[B64:byte(i)] = i - 1 end
+local function b64dec(s)
+  local out, n = {}, 0
+  local byte, char = string.byte, string.char
+  local len = #s
+  local i = 1
+  while i + 3 <= len do
+    local a, b, c, d = byte(s, i, i + 3)
+    local v = (b64dec_t[a] << 18) | (b64dec_t[b] << 12) | ((b64dec_t[c] or 0) << 6) | (b64dec_t[d] or 0)
+    n = n + 1
+    if c == 61 then out[n] = char((v >> 16) & 255)
+    elseif d == 61 then out[n] = char((v >> 16) & 255, (v >> 8) & 255)
+    else out[n] = char((v >> 16) & 255, (v >> 8) & 255, v & 255) end
+    i = i + 4
+  end
+  return table.concat(out)
+end
+local function b64enc(s)
+  local out, n = {}, 0
+  local byte, sub = string.byte, string.sub
+  local len = #s
+  for i = 1, len, 3 do
+    local a, b, c = byte(s, i, i + 2)
+    local v = (a << 16) | ((b or 0) << 8) | (c or 0)
+    n = n + 1
+    out[n] = sub(B64, ((v >> 18) & 63) + 1, ((v >> 18) & 63) + 1) .. sub(B64, ((v >> 12) & 63) + 1, ((v >> 12) & 63) + 1)
+      .. (b and sub(B64, ((v >> 6) & 63) + 1, ((v >> 6) & 63) + 1) or "=") .. (c and sub(B64, (v & 63) + 1, (v & 63) + 1) or "=")
+  end
+  return table.concat(out)
+end
+local TEXT_EXT = { lua = 1, json = 1, txt = 1, cfg = 1, ini = 1, csv = 1, info = 1, md = 1, html = 1, js = 1, css = 1 }
+local bincache, bincache_size = {}, 0
+local function readfile(p)
+  local ext = tostring(p):match("%.([%w]+)$")
+  if ext and TEXT_EXT[ext:lower()] then return J.read(p) end
+  local key = tostring(p):lower()
+  local hit = bincache[key]
+  if hit then return hit end
+  local b = J.readb64(p)
+  if b == nil then return nil end
+  local data = b64dec(b)
+  if bincache_size + #data > 8 * 1024 * 1024 then bincache, bincache_size = {}, 0 end
+  bincache[key] = data; bincache_size = bincache_size + #data
+  return data
+end
+
+function lv_canvas_blit_rgb565(id, x, y, w, h, data, opts)
+  if type(data) ~= "string" then return false end
+  opts = type(opts) == "table" and opts or {}
+  local be = opts.byte_order == "be" or opts.byte_order == "big" or opts.byte_order == 1
+  lv_canvas_blit_b64(id, x, y, w, h, b64enc(data), opts.offset or 0, opts.stride_bytes or opts.stride or 0, be, opts.swap_rb and true or false)
+  return true
+end
+
 -- ---------------------------------------------------------------- file
 file = {}
 function file.exists(p) return J.exists(p) and true or false end
-function file.getcontents(p) return J.read(p) end
+function file.getcontents(p) return readfile(p) end
 function file.putcontents(p, s) J.write(p, s); return true end
 function file.stat(p) return jd(J.stat(p)) end
 function file.listdir(d) return jd(J.listdir(d or "/sd")) or {} end
@@ -186,7 +243,7 @@ function file.open(path, mode)
   local fd = setmetatable({ path = path, mode = mode, pos = 1 }, FD)
   if mode:sub(1, 1) == "w" then fd.data = ""; fd.dirty = true
   else
-    local d = J.read(path)
+    local d = readfile(path)
     if d == nil then if mode:sub(1, 1) == "a" then d = "" else return nil end end
     fd.data = d
     if mode:sub(1, 1) == "a" then fd.pos = #d + 1 end

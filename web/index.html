@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>HoloCubic Web Player (unofficial)</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +22,7 @@
   </footer>
 </main>
 <section id="play-view" hidden>
-  <div class="bar"><button id="back">‹ 返回</button><span id="title"></span><button id="tilt" title="Tilt / 傾斜">⟲ 傾斜</button></div>
+  <div class="bar"><button id="back">‹ 返回</button><span id="title"></span><select id="variant" hidden></select><button id="tilt" title="Tilt / 傾斜">⟲ 傾斜</button></div>
   <div id="stage"><canvas id="screen" width="320" height="240"></canvas><div id="loading"></div></div>
   <div id="err" hidden></div>
   <div class="pad">
@@ -29,6 +32,7 @@
     <button class="k" data-k="2" id="k-right">▶</button>
     <button class="k" data-k="4" id="k-down">▼</button>
   </div>
+  <p id="credit" class="hint"></p>
   <p class="hint">滑動畫面＝方向鍵 · 點一下＝HOME · 長按 HOME＝長按 · 鍵盤：方向鍵/WASD、Enter/Space</p>
 </section>
 <script src="vendor/wasmoon.js"></script>

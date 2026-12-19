@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#0b0f14"/>
+<path d="M64 20 100 40v48L64 108 28 88V40z" fill="none" stroke="#4cc2ff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M28 40 64 60 100 40M64 60v48" fill="none" stroke="#4cc2ff" stroke-width="6" stroke-linejoin="round" opacity=".6"/></svg>

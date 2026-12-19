@@ -36,14 +36,23 @@ function showList() {
   rt.stop(); history.replaceState(null, '', location.pathname + (q.get('src') ? `?src=${encodeURIComponent(q.get('src'))}` : ''));
   $('#play-view').hidden = true; $('#list-view').hidden = false;
 }
-async function play(id) {
+async function play(id, variant) {
   const a = data.apps.find(x => x.id === id); if (!a) return;
+  const sel = $('#variant');
+  if (a.variants?.length) {
+    variant = variant || localStorage.getItem('hcw-variant-' + id) || a.variants[0].id;
+    sel.replaceChildren(...a.variants.map(v => Object.assign(document.createElement('option'), { value: v.id, textContent: v.label, selected: v.id === variant })));
+    sel.hidden = false; sel.onchange = () => { localStorage.setItem('hcw-variant-' + id, sel.value); play(id, sel.value); };
+  } else sel.hidden = true;
   $('#list-view').hidden = true; $('#play-view').hidden = false;
   $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
+  const cr = $('#credit'); cr.textContent = '';
+  cr.append(`原作：${a.author || 'ClocTeck'}${a.license ? ' · ' + a.license : ''}${a.credit ? ' · ' + a.credit : ''} · `);
+  cr.append(Object.assign(document.createElement('a'), { href: `${data.source}/tree/main/${encodeURIComponent(a.dir)}`, textContent: '原始碼', target: '_blank', rel: 'noopener' }));
   const ld = $('#loading');
   ld.textContent = '載入中…';
   const poll = setInterval(() => { const e = rt.diag.errors; if (e.length) { $('#err').hidden = false; $('#err').textContent = e.slice(-3).join('\n'); } }, 700);
-  await rt.launch(id, (d, n) => { ld.textContent = `載入中 ${d}/${n}`; });
+  await rt.launch(id, (d, n) => { ld.textContent = `載入中 ${d}/${n}`; }, variant);
   ld.textContent = '';
   setTimeout(() => clearInterval(poll), 60000);
 }
@@ -97,4 +106,6 @@ addEventListener('deviceorientation', (e) => {
 });
 
 renderList();
-if (q.get('app')) play(q.get('app'));
+if (q.get('app')) play(q.get('app'), q.get('variant') || undefined);
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !q.get('src')) navigator.serviceWorker.register('sw.js').catch(() => {});

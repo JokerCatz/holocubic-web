@@ -3,6 +3,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 const url = process.env.URL || 'http://localhost:8137/';
 const only = process.argv.slice(2);
+const VARIANT = process.env.VARIANT || '';
 const apps = JSON.parse(fs.readFileSync('web/apps.json', 'utf8')).apps.filter(a => !only.length || only.includes(a.id));
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 const results = [];
@@ -17,12 +18,12 @@ for (const a of apps) {
   const pageErrors = []; page.on('pageerror', e => pageErrors.push(e.message));
   const r = { id: a.id };
   try {
-    await page.goto(`${url}?src=/src/&app=${encodeURIComponent(a.id)}`, { waitUntil: 'load', timeout: 20000 });
+    await page.goto(`${url}?src=/src/&app=${encodeURIComponent(a.id)}${VARIANT ? '&variant=' + VARIANT : ''}`, { waitUntil: 'load', timeout: 20000 });
     await page.waitForFunction(() => window.__hc && window.__hc.rt.running, { timeout: 25000 });
     await new Promise(r => setTimeout(r, 2500));
     const s1 = await page.evaluate(sample);
     const shot = async (name) => { const u = await page.evaluate(() => document.querySelector('#screen').toDataURL('image/png')); fs.writeFileSync(`.local/shots/${name}.png`, Buffer.from(u.split(',')[1], 'base64')); };
-    await shot(a.id);
+    await shot(a.id + (VARIANT ? '.' + VARIANT : ''));
     if (process.env.LONG) {            // soak: random keys + tilt for N seconds, watch for errors / hangs
       const end = Date.now() + (+process.env.LONG) * 1000;
       while (Date.now() < end) {

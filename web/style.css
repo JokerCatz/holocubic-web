@@ -26,3 +26,5 @@ button.on{border-color:var(--acc);color:var(--acc)}
 .k.down,.k:active{background:#1f2a38;border-color:var(--acc)}
 #k-up{grid-area:up}#k-left{grid-area:left}#k-home{grid-area:home;font-size:14px}#k-right{grid-area:right}#k-down{grid-area:down}
 .hint{color:var(--dim);font-size:12px;text-align:center}
+select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 6px;max-width:42vw}
+.bar span{min-width:0}
