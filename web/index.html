@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -12,31 +12,33 @@
 </head>
 <body>
 <main id="list-view">
-  <header><h1>HoloCubic Web Player</h1><p class="sub">非官方網頁模擬器 · Unofficial browser emulator</p></header>
+  <header>
+    <div class="head"><h1>HoloCubic Web Player</h1><select class="lang-select" aria-label="Language"></select></div>
+    <p class="sub" data-i18n="sub"></p>
+  </header>
   <div id="apps" class="grid"></div>
-  <label class="toggle"><input type="checkbox" id="show-all"> 顯示尚未支援的應用 / show unsupported</label>
+  <label class="toggle"><input type="checkbox" id="show-all"> <span data-i18n="showAll"></span></label>
   <footer>
     <p id="ver" class="ver"></p>
-    <p>應用內容（程式碼與圖片）版權屬 <a href="https://clocteck.com/">ClocTeck</a> 與各作者，
-    執行時直接從 <a id="src-link" href="https://github.com/clocteck/holocubic-apps">clocteck/holocubic-apps</a> 載入，本站不保存副本。</p>
-    <p>Apps are © their authors; code and assets are loaded at runtime from the original repository. This site stores no copies.</p>
+    <p data-i18n-html="foot1"></p>
+    <p data-i18n-html="foot2"></p>
   </footer>
 </main>
 <section id="play-view" hidden>
-  <div class="bar"><button id="back">‹ 返回</button><span id="title"></span><select id="variant" hidden></select><button id="share" title="Share link / 分享連結">分享</button><button id="tilt" title="Use this phone's tilt and shake sensors / 使用手機的傾斜與搖晃感測">📱 感測器</button></div>
+  <div class="bar"><button id="back" data-i18n="back"></button><span id="title"></span><select id="variant" hidden></select><button id="share" data-i18n="share" data-i18n-title="shareTip"></button><button id="tilt" data-i18n="sensors" data-i18n-title="sensorsTip"></button></div>
   <div id="stage"><canvas id="screen" width="320" height="240"></canvas><div id="loading"></div></div>
   <div id="err" hidden></div>
-  <details id="sim" class="sim"><summary>🎛 感測器模擬（沒有手機感測器也能用）</summary>
+  <details id="sim" class="sim"><summary data-i18n="simSummary"></summary>
     <div class="simrow">
-      <div id="tiltpad" aria-label="tilt pad"><i id="tiltdot"></i><span class="t">後傾 ↑</span><span class="b">前傾 ↓</span><span class="l">左</span><span class="r">右</span></div>
+      <div id="tiltpad" aria-label="tilt pad"><i id="tiltdot"></i><span class="t" data-i18n="padBack"></span><span class="b" data-i18n="padFwd"></span><span class="l" data-i18n="padL"></span><span class="r" data-i18n="padR"></span></div>
       <div class="simbtns">
-        <button id="s-tap" title="F">🐟 輕敲 <small>F</small></button>
-        <button id="s-shake" title="G">🫨 搖晃 <small>G</small></button>
-        <button id="s-clap" title="C">👏 拍手 <small>C</small></button>
-        <button id="mic">🎤 真實麥克風</button>
-        <label><input type="checkbox" id="s-latch"> 鎖定傾斜</label>
-        <button id="s-zero">傾斜歸零</button>
-        <output id="s-read">前後 0° · 左右 0°</output>
+        <button id="s-tap" title="F"><span data-i18n="tap"></span> <small>F</small></button>
+        <button id="s-shake" title="G"><span data-i18n="shake"></span> <small>G</small></button>
+        <button id="s-clap" title="C"><span data-i18n="clap"></span> <small>C</small></button>
+        <button id="mic" data-i18n="realMic"></button>
+        <label><input type="checkbox" id="s-latch"> <span data-i18n="latch"></span></label>
+        <button id="s-zero" data-i18n="zero"></button>
+        <output id="s-read"></output>
       </div>
     </div>
   </details>
@@ -48,7 +50,8 @@
     <button class="k" data-k="4" id="k-down">▼</button>
   </div>
   <p id="credit" class="hint"></p>
-  <p class="hint">滑動畫面＝方向鍵 · 點一下＝HOME · 長按 HOME＝長按 · 鍵盤：方向鍵/WASD、Enter/Space、F 輕敲 · G 搖晃 · C 拍手</p>
+  <p class="hint" data-i18n="hint"></p>
+  <p class="hint"><select class="lang-select" aria-label="Language"></select></p>
 </section>
 <script src="vendor/wasmoon.js"></script>
 <script type="module" src="app.js"></script>

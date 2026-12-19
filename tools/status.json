@@ -1,0 +1,181 @@
+{
+ "2048": {
+  "status": "ok"
+ },
+ "afterglow": {
+  "status": "partial",
+  "note": {
+   "en": "An oscilloscope: needs microphone input, so the trace stays flat without a real microphone",
+   "zh-Hant": "示波器需要麥克風輸入，沒有真實麥克風時波形是平的",
+   "zh-Hans": "示波器需要麦克风输入，没有真实麦克风时波形是平的"
+  }
+ },
+ "aida_monitor": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs the companion monitoring program on a PC",
+   "zh-Hant": "需要電腦端的監控程式",
+   "zh-Hans": "需要电脑端的监控程序"
+  }
+ },
+ "bilibili": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs account login and a cloud service",
+   "zh-Hant": "需要帳號登入與雲端服務",
+   "zh-Hans": "需要账号登录与云端服务"
+  }
+ },
+ "BTC": {
+  "status": "ok"
+ },
+ "ConwayLife": {
+  "status": "ok"
+ },
+ "CyberAquarium": {
+  "status": "ok"
+ },
+ "ebook": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs e-books uploaded to the device",
+   "zh-Hant": "需要上傳電子書到裝置",
+   "zh-Hans": "需要把电子书上传到设备"
+  }
+ },
+ "FluidPendant": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs viper (compiles C code at runtime), which cannot run in a browser",
+   "zh-Hant": "需要 viper（執行時編譯 C 程式碼），瀏覽器無法執行",
+   "zh-Hans": "需要 viper（运行时编译 C 代码），浏览器无法运行"
+  }
+ },
+ "holo_pc_monitor": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs the companion monitoring program on a PC",
+   "zh-Hant": "需要電腦端的監控程式",
+   "zh-Hans": "需要电脑端的监控程序"
+  }
+ },
+ "MatrixRain": {
+  "status": "ok"
+ },
+ "minecraft": {
+  "status": "unsupported",
+  "note": {
+   "en": "Depends on the native classicube.so module",
+   "zh-Hant": "依賴原生 classicube.so 模組",
+   "zh-Hans": "依赖原生 classicube.so 模块"
+  }
+ },
+ "mjpeg_player": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs AVI videos on the SD card",
+   "zh-Hant": "需要 SD 卡上的 AVI 影片",
+   "zh-Hans": "需要 SD 卡上的 AVI 视频"
+  }
+ },
+ "mp3_player": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs MP3 files on the SD card and audio output",
+   "zh-Hant": "需要 SD 卡上的 MP3 檔與音訊輸出",
+   "zh-Hans": "需要 SD 卡上的 MP3 文件与音频输出"
+  }
+ },
+ "netease": {
+  "status": "unsupported",
+  "note": {
+   "en": "Depends on native modules and an account service",
+   "zh-Hant": "依賴原生模組與帳號服務",
+   "zh-Hans": "依赖原生模块与账号服务"
+  }
+ },
+ "NixieClock": {
+  "status": "ok"
+ },
+ "pc_mirror": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs the companion streaming program on a PC",
+   "zh-Hant": "需要電腦端的串流程式",
+   "zh-Hans": "需要电脑端的串流程序"
+  }
+ },
+ "photos": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs photos on the SD card",
+   "zh-Hant": "需要 SD 卡上的相片",
+   "zh-Hans": "需要 SD 卡上的照片"
+  }
+ },
+ "plane": {
+  "status": "ok"
+ },
+ "qqmusic": {
+  "status": "unsupported",
+  "note": {
+   "en": "Depends on native modules and an account service",
+   "zh-Hant": "依賴原生模組與帳號服務",
+   "zh-Hans": "依赖原生模块与账号服务"
+  }
+ },
+ "radio": {
+  "status": "unsupported",
+  "note": {
+   "en": "Depends on the native radio.so module",
+   "zh-Hant": "依賴原生 radio.so 模組",
+   "zh-Hans": "依赖原生 radio.so 模块"
+  }
+ },
+ "settings": {
+  "status": "unsupported",
+  "note": {
+   "en": "Device settings; not meaningful on the web",
+   "zh-Hant": "裝置設定，網頁版沒有意義",
+   "zh-Hans": "设备设置，网页版没有意义"
+  }
+ },
+ "Spectrum": {
+  "status": "ok"
+ },
+ "videos": {
+  "status": "unsupported",
+  "note": {
+   "en": "Needs animated GIF playback",
+   "zh-Hant": "需要 GIF 動畫播放",
+   "zh-Hans": "需要 GIF 动画播放"
+  }
+ },
+ "weather": {
+  "status": "partial",
+  "note": {
+   "en": "Weather data comes from the device's cloud service; the web version only shows the UI",
+   "zh-Hant": "天氣資料來自裝置雲端服務，網頁版只顯示介面",
+   "zh-Hans": "天气数据来自设备云端服务，网页版只显示界面"
+  }
+ },
+ "wifi_guide": {
+  "status": "unsupported",
+  "note": {
+   "en": "Device Wi-Fi setup; not meaningful on the web",
+   "zh-Hant": "裝置 Wi-Fi 設定，網頁版沒有意義",
+   "zh-Hans": "设备 Wi-Fi 设置，网页版没有意义"
+  }
+ },
+ "winter_scene": {
+  "status": "ok"
+ },
+ "xiaozhi": {
+  "status": "partial",
+  "note": {
+   "en": "The voice assistant needs the device microphone and its cloud service; only the UI is shown",
+   "zh-Hant": "語音助理需要裝置麥克風與雲端，只顯示介面",
+   "zh-Hans": "语音助理需要设备麦克风与云端，只显示界面"
+  }
+ }
+}

@@ -42,3 +42,5 @@ select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(
 .simbtns button{padding:9px 6px;font-size:14px}.simbtns small{color:var(--dim);margin-left:2px}
 .simbtns label{font-size:12px;color:var(--dim);align-self:center}.simbtns output{grid-column:1/-1;font-size:12px;color:var(--dim);text-align:center}
 .ver{font-size:11px;opacity:.7}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}.head h1{margin:6px 0 0}
+.lang-select{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 6px}

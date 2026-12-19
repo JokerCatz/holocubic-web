@@ -1,4 +1,5 @@
 import { Runtime } from './runtime.js';
+import { t, tr, setLang, getLang } from './i18n.js';
 
 const q = new URLSearchParams(location.search);
 const DEFAULT_SRC = 'https://raw.githubusercontent.com/clocteck/holocubic-apps/main/';
@@ -8,7 +9,6 @@ const K = { LEFT: 1, RIGHT: 2, UP: 3, DOWN: 4, HOME: 5 };
 const E = { START: 1, SHORT: 2, LONG_START: 3, LONG_REPEAT: 4, LONG_END: 5 };
 
 const data = await (await fetch('apps.json')).json();
-$('#src-link').href = data.source;
 const rt = new Runtime({
   canvas: $('#screen'), base: SRC, apps: data.apps,
   onExit: () => go(''), onLaunch: (id) => go(id),
@@ -16,16 +16,15 @@ const rt = new Runtime({
 window.__hc = { rt, diag: () => rt.diag, vfs: () => rt.vfs.stats };
 
 const iconUrl = (a) => `${SRC.replace(/\/?$/, '/')}${encodeURIComponent(a.dir)}/package/${encodeURIComponent(a.icon)}`;
-const label = { ok: '可玩', partial: '部分功能', unsupported: '尚未支援', untested: '未測試' };
 
 function renderList() {
   const showAll = $('#show-all').checked;
   $('#apps').replaceChildren(...data.apps.filter(a => showAll || a.status === 'ok' || a.status === 'partial').map(a => {
     const b = document.createElement('button'); b.className = 'card';
-    b.innerHTML = `<img loading="lazy" alt="" src="${iconUrl(a)}"><b></b><small></small><span class="badge ${a.status}">${label[a.status]}</span>`;
-    b.querySelector('b').textContent = a.name_zh || a.name;
-    b.querySelector('small').textContent = a.author ? `${a.name} · ${a.author}` : a.name;
-    if (a.note) b.title = a.note;
+    b.innerHTML = `<img loading="lazy" alt="" src="${iconUrl(a)}"><b></b><small></small><span class="badge ${a.status}">${t(a.status)}</span>`;
+    b.querySelector('b').textContent = tr(a.names);
+    b.querySelector('small').textContent = a.author ? `${a.names.en} · ${a.author}` : a.names.en;
+    if (a.note) b.title = tr(a.note);
     b.onclick = () => go(a.id);
     return b;
   }));
@@ -33,7 +32,7 @@ function renderList() {
 $('#show-all').onchange = renderList;
 
 function showList() {
-  rt.stop(); cur = '';
+  rt.stop(); cur = ''; shown = null;
   $('#play-view').hidden = true; $('#list-view').hidden = false;
 }
 
@@ -66,26 +65,34 @@ function route() {
 addEventListener('hashchange', route);
 $('#share').onclick = async () => {
   const url = location.href;
-  try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); $('#share').textContent = '已複製 ✓'; setTimeout(() => ($('#share').textContent = '分享'), 1500); } } catch { /* cancelled */ }
+  try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); $('#share').textContent = t('copied'); setTimeout(() => ($('#share').textContent = t('share')), 1500); } } catch { /* cancelled */ }
 };
+let shown = null;     // the app currently on the play page (so a language change can re-render its texts)
+function renderPlayMeta() {
+  const a = shown?.app; if (!a) return;
+  $('#title').textContent = tr(a.names);
+  const sel = $('#variant');
+  if (a.variants?.length) { for (const o of sel.options) o.textContent = tr(a.variants.find(v => v.id === o.value)?.label); }
+  const cr = $('#credit'); cr.textContent = '';
+  cr.append(`${t('by', { author: a.author || 'ClocTeck' })} · ${a.license || t('noLicense')}${a.credit ? ' · ' + tr(a.credit) : ''} · `);
+  cr.append(Object.assign(document.createElement('a'), { href: `${data.source}/tree/main/${encodeURIComponent(a.dir)}`, textContent: t('source'), target: '_blank', rel: 'noopener' }));
+}
 async function play(id, variant) {
   const a = data.apps.find(x => x.id === id); if (!a) return;
   const sel = $('#variant');
   if (a.variants?.length) {
     variant = variant || a.variants[0].id;      // links are deterministic: no variant in the URL = the app's default
-    sel.replaceChildren(...a.variants.map(v => Object.assign(document.createElement('option'), { value: v.id, textContent: v.label, selected: v.id === variant })));
+    sel.replaceChildren(...a.variants.map(v => Object.assign(document.createElement('option'), { value: v.id, selected: v.id === variant })));
     sel.hidden = false; sel.onchange = () => go(id, sel.value);
   } else sel.hidden = true;
   $('#list-view').hidden = true; $('#play-view').hidden = false;
   $('#sim').open = !!a.feed; setTilt(0, 0);
-  $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
-  const cr = $('#credit'); cr.textContent = '';
-  cr.append(`原作：${a.author || 'ClocTeck'}${' · ' + (a.license || '原作未標示授權')}${a.credit ? ' · ' + a.credit : ''} · `);
-  cr.append(Object.assign(document.createElement('a'), { href: `${data.source}/tree/main/${encodeURIComponent(a.dir)}`, textContent: '原始碼', target: '_blank', rel: 'noopener' }));
+  $('#err').hidden = true;
+  shown = { app: a }; renderPlayMeta();
   const ld = $('#loading');
-  ld.textContent = '載入中…';
+  ld.textContent = t('loading');
   const poll = setInterval(() => { const e = rt.diag.errors; if (e.length) { $('#err').hidden = false; $('#err').textContent = e.slice(-3).join('\n'); } }, 700);
-  await rt.launch(id, (d, n) => { ld.textContent = `載入中 ${d}/${n}`; }, variant);
+  await rt.launch(id, (d, n) => { ld.textContent = t('loadingN', { d, n }); }, variant);
   ld.textContent = '';
   setTimeout(() => clearInterval(poll), 60000);
 }
@@ -150,7 +157,7 @@ function setTilt(roll, pitch) {
   curTilt = [roll, pitch];
   const c = (v) => Math.max(-50, Math.min(50, v)) / 100 + 0.5;
   $('#tiltdot').style.left = c(pitch) * 100 + '%'; $('#tiltdot').style.top = c(roll) * 100 + '%';
-  $('#s-read').textContent = `前後 ${Math.round(roll)}° · 左右 ${Math.round(pitch)}°`;
+  $('#s-read').textContent = t('read', { r: Math.round(roll), p: Math.round(pitch) });
 }
 const padMove = (e) => { const r = tpad.getBoundingClientRect(); setTilt((((e.clientY - r.top) / r.height) - 0.5) * 100, (((e.clientX - r.left) / r.width) - 0.5) * 100); };
 tpad.addEventListener('pointerdown', (e) => { tpad.setPointerCapture(e.pointerId); padMove(e); });
@@ -164,8 +171,8 @@ $('#s-shake').onclick = () => rt.shake();
 $('#s-clap').onclick = () => rt.clap();
 $('#mic').onclick = async () => {
   const b = $('#mic');
-  if (rt.mic.ready) { rt.mic.disable(); b.classList.remove('on'); b.textContent = '🎤 真實麥克風'; return; }
-  try { await rt.mic.enable(); b.classList.add('on'); b.textContent = '🎤 麥克風已開'; } catch { b.textContent = '🎤 無法使用'; setTimeout(() => (b.textContent = '🎤 真實麥克風'), 2500); }
+  if (rt.mic.ready) { rt.mic.disable(); b.classList.remove('on'); b.textContent = t('realMic'); return; }
+  try { await rt.mic.enable(); b.classList.add('on'); b.textContent = t('micOn'); } catch { b.textContent = t('micFail'); setTimeout(() => (b.textContent = t('realMic')), 2500); }
 };
 addEventListener('keydown', (e) => {
   if ($('#play-view').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -173,8 +180,17 @@ addEventListener('keydown', (e) => {
 });
 
 // ---- build stamp (written by the deploy workflow) so you can tell which version you are looking at
-fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(v => { $('#ver').textContent = v ? `版本 ${v.sha.slice(0, 7)} · ${v.date} UTC` : '版本 dev（本機）'; });
+let stamp = null;
+const renderVer = () => { $('#ver').textContent = stamp ? t('ver', { sha: stamp.sha.slice(0, 7), date: stamp.date }) : t('verDev'); };
+fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(v => { stamp = v; renderVer(); });
 
-renderList();
+// ---- language: auto from the browser, switchable by hand (the choice is remembered)
+function applyLang(l, remember) {
+  setLang(l, remember);
+  const mic = $('#mic'); if (!rt.mic.ready) mic.textContent = t('realMic');
+  renderList(); renderPlayMeta(); renderVer(); setTilt(...curTilt);
+}
+for (const sel of document.querySelectorAll('.lang-select')) sel.onchange = () => applyLang(sel.value, true);
+applyLang(getLang(), false);
 if (location.hash.length > 2) route(); else if (q.get('app')) go(q.get('app'), q.get('variant') || undefined);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !q.get('src')) navigator.serviceWorker.register('sw.js').catch(() => {});

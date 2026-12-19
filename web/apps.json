@@ -5,18 +5,23 @@
   {
    "id": "2048",
    "dir": "2048",
-   "name": "2048",
-   "name_zh": "2048",
+   "names": {
+    "en": "2048",
+    "zh-Hant": "2048",
+    "zh-Hans": "2048"
+   },
    "author": "",
    "version": "1.0.1",
    "category": "game",
-   "description": "Move and merge matching number tiles to reach a higher score",
-   "description_zh": "移動數字方塊並合併相同數字，挑戰更高分",
+   "desc": {
+    "en": "Move and merge matching number tiles to reach a higher score",
+    "zh-Hant": "移動數字方塊並合併相同數字，挑戰更高分",
+    "zh-Hans": "移动数字方块并合并相同数字，挑战更高分"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -39,18 +44,28 @@
   {
    "id": "afterglow",
    "dir": "afterglow",
-   "name": "Afterglow",
-   "name_zh": "Afterglow 余辉",
+   "names": {
+    "en": "Afterglow",
+    "zh-Hant": "Afterglow 余辉",
+    "zh-Hans": "Afterglow 余辉"
+   },
    "author": "baigemozhengliu",
    "version": "1.0.1",
    "category": "clock",
-   "description": "Retro instrument clock with tilt/gamepad theme switching and live microphone waveform",
-   "description_zh": "320x240 复古仪表时钟，支持左右倾斜及手柄切换主题，显示实时麦克风波形",
+   "desc": {
+    "en": "Retro instrument clock with tilt/gamepad theme switching and live microphone waveform",
+    "zh-Hant": "320x240 复古仪表时钟，支持左右倾斜及手柄切换主题，显示实时麦克风波形",
+    "zh-Hans": "320x240 复古仪表时钟，支持左右倾斜及手柄切换主题，显示实时麦克风波形"
+   },
    "entry": "main.lua",
    "license": "MIT",
    "icon": "main.png",
    "status": "partial",
-   "note": "示波器需要麥克風輸入，畫面可顯示但無訊號",
+   "note": {
+    "en": "An oscilloscope: needs microphone input, so the trace stays flat without a real microphone",
+    "zh-Hant": "示波器需要麥克風輸入，沒有真實麥克風時波形是平的",
+    "zh-Hans": "示波器需要麦克风输入，没有真实麦克风时波形是平的"
+   },
    "files": [
     {
      "p": "FONT-LICENSE.txt",
@@ -101,18 +116,28 @@
   {
    "id": "aida_monitor",
    "dir": "aida_monitor",
-   "name": "AIDA64 Monitor",
-   "name_zh": "AIDA64 監控",
+   "names": {
+    "en": "AIDA64 Monitor",
+    "zh-Hant": "AIDA64 監控",
+    "zh-Hans": "AIDA64 监控"
+   },
    "author": "",
    "version": "0.5.3",
    "category": "tool",
-   "description": "Dynamically renders AIDA64 RemoteSensor 320x240 LCD layouts and live sensor data",
-   "description_zh": "動態呈現 AIDA64 RemoteSensor 的 320×240 LCD 版面與即時感測器資料",
+   "desc": {
+    "en": "Dynamically renders AIDA64 RemoteSensor 320x240 LCD layouts and live sensor data",
+    "zh-Hant": "動態呈現 AIDA64 RemoteSensor 的 320×240 LCD 版面與即時感測器資料",
+    "zh-Hans": "动态渲染 AIDA64 RemoteSensor 的 320×240 LCD 布局和实时传感器数据"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要電腦端的監控程式",
+   "note": {
+    "en": "Needs the companion monitoring program on a PC",
+    "zh-Hant": "需要電腦端的監控程式",
+    "zh-Hans": "需要电脑端的监控程序"
+   },
    "files": [
     {
      "p": "aida_client.lua",
@@ -183,18 +208,28 @@
   {
    "id": "bilibili",
    "dir": "bilibili",
-   "name": "BiliBili",
-   "name_zh": "BiliBili",
+   "names": {
+    "en": "BiliBili",
+    "zh-Hant": "BiliBili",
+    "zh-Hans": "BiliBili"
+   },
    "author": "wzh",
    "version": "0.1.0",
    "category": "tool",
-   "description": "Bilibili fans, creator stats, posts, live, messages and feed",
-   "description_zh": "",
+   "desc": {
+    "en": "Bilibili fans, creator stats, posts, live, messages and feed",
+    "zh-Hant": "粉丝、创作数据、图文动态与最近观看",
+    "zh-Hans": "粉丝、创作数据、图文动态与最近观看"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要帳號登入與雲端服務",
+   "note": {
+    "en": "Needs account login and a cloud service",
+    "zh-Hant": "需要帳號登入與雲端服務",
+    "zh-Hans": "需要账号登录与云端服务"
+   },
    "files": [
     {
      "p": "app.info",
@@ -257,18 +292,23 @@
   {
    "id": "BTC",
    "dir": "BTC",
-   "name": "Ticker",
-   "name_zh": "行情看板",
+   "names": {
+    "en": "Ticker",
+    "zh-Hant": "行情看板",
+    "zh-Hans": "行情看板"
+   },
    "author": "",
    "version": "3.0.1",
    "category": "tool",
-   "description": "Searchable multi-market quotes with SD directories and saved settings",
-   "description_zh": "支援港股等多市場行情、SD 目錄搜尋與設定保存",
+   "desc": {
+    "en": "Searchable multi-market quotes with SD directories and saved settings",
+    "zh-Hant": "支援港股等多市場行情、SD 目錄搜尋與設定保存",
+    "zh-Hans": "支持港股等多市场行情、SD 目录搜索与设置持久化"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -355,18 +395,23 @@
   {
    "id": "ConwayLife",
    "dir": "ConwayLife",
-   "name": "Conway's Life",
-   "name_zh": "生命遊戲",
+   "names": {
+    "en": "Conway's Life",
+    "zh-Hant": "生命遊戲",
+    "zh-Hans": "生命游戏"
+   },
    "author": "wzh",
    "version": "0.0.1",
    "category": "game",
-   "description": "Runs an evolving cell grid with a subtle clock overlay",
-   "description_zh": "自動演化細胞網格，並在畫面中顯示時間",
+   "desc": {
+    "en": "Runs an evolving cell grid with a subtle clock overlay",
+    "zh-Hant": "自動演化細胞網格，並在畫面中顯示時間",
+    "zh-Hans": "自动演化细胞网格，并在画面中显示时间"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -393,18 +438,23 @@
   {
    "id": "CyberAquarium",
    "dir": "CyberAquarium",
-   "name": "Cyber Aquarium",
-   "name_zh": "賽博魚缸",
+   "names": {
+    "en": "Cyber Aquarium",
+    "zh-Hant": "賽博魚缸",
+    "zh-Hans": "赛博鱼缸"
+   },
    "author": "Codex",
    "version": "1.3.31",
    "category": "media",
-   "description": "Choose a glowing neon, pixel-art, line or realistic aquarium with feeding and fishing",
-   "description_zh": "霓虹、Q 版像素、線條與寫實四種魚缸，支援網頁選魚、互動餵食與釣魚",
+   "desc": {
+    "en": "Choose a glowing neon, pixel-art, line or realistic aquarium with feeding and fishing",
+    "zh-Hant": "霓虹、Q 版像素、線條與寫實四種魚缸，支援網頁選魚、互動餵食與釣魚",
+    "zh-Hans": "霓虹、Q 版像素、线条与写实四种鱼缸，支持网页选鱼、互动投喂和钓鱼"
+   },
    "entry": "main.lua",
    "license": "GPL-3.0-only",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "FISH-CREDITS.txt",
@@ -707,7 +757,11 @@
    "variants": [
     {
      "id": "ascii",
-     "label": "ASCII 線條",
+     "label": {
+      "en": "ASCII lines",
+      "zh-Hant": "ASCII 線條",
+      "zh-Hans": "ASCII 线条"
+     },
      "remove": [
       "settings.0.json",
       "settings.1.json"
@@ -718,7 +772,11 @@
     },
     {
      "id": "reef",
-     "label": "寫實珊瑚礁 (Espresso)",
+     "label": {
+      "en": "Realistic reef (Espresso)",
+      "zh-Hant": "寫實珊瑚礁 (Espresso)",
+      "zh-Hans": "写实珊瑚礁 (Espresso)"
+     },
      "pre": "local d = \"/sd/apps/CyberAquarium\"; local A = dofile(d .. \"/aquarium.lua\"); local c = {}; for k, v in pairs(A.defaults) do c[k] = v end; c.style = 2; A.apply_presets(c); file.putcontents(d .. \"/settings.0.json\", sjson.encode({ revision = 2, config = c })); file.remove(d .. \"/settings.1.json\")",
      "prefetch": [
       "espresso"
@@ -726,32 +784,50 @@
     },
     {
      "id": "chibi",
-     "label": "Q 版小魚 (Chibi)",
+     "label": {
+      "en": "Chibi fish",
+      "zh-Hant": "Q 版小魚 (Chibi)",
+      "zh-Hans": "Q 版小鱼 (Chibi)"
+     },
      "pre": "local d = \"/sd/apps/CyberAquarium\"; local A = dofile(d .. \"/aquarium.lua\"); local c = {}; for k, v in pairs(A.defaults) do c[k] = v end; c.style = 3; A.apply_presets(c); file.putcontents(d .. \"/settings.0.json\", sjson.encode({ revision = 2, config = c })); file.remove(d .. \"/settings.1.json\")",
      "prefetch": [
       "chibi"
      ]
     }
    ],
-   "credit": "美術：mochimochi-man (MIT) · ASCII 魚靈感：POWER-PILL/ASCII-Aquarium、Asciiquarium",
+   "credit": {
+    "en": "Art: mochimochi-man (MIT) · ASCII fish inspired by POWER-PILL/ASCII-Aquarium and Asciiquarium",
+    "zh-Hant": "美術：mochimochi-man (MIT) · ASCII 魚靈感：POWER-PILL/ASCII-Aquarium、Asciiquarium",
+    "zh-Hans": "美术：mochimochi-man (MIT) · ASCII 鱼灵感：POWER-PILL/ASCII-Aquarium、Asciiquarium"
+   },
    "feed": true,
    "mic": true
   },
   {
    "id": "ebook",
    "dir": "ebook",
-   "name": "E-Book",
-   "name_zh": "電子書",
+   "names": {
+    "en": "E-Book",
+    "zh-Hant": "電子書",
+    "zh-Hans": "电子书"
+   },
    "author": "",
    "version": "0.4.0",
    "category": "media",
-   "description": "Low-memory EPUB/TXT reader with browser-side image conversion, illustrated pages, persistent contents and saved progress",
-   "description_zh": "低記憶體 EPUB/TXT 串流閱讀器，支援瀏覽器端圖片轉換、EPUB 插圖、持久目錄和閱讀進度",
+   "desc": {
+    "en": "Low-memory EPUB/TXT reader with browser-side image conversion, illustrated pages, persistent contents and saved progress",
+    "zh-Hant": "低記憶體 EPUB/TXT 串流閱讀器，支援瀏覽器端圖片轉換、EPUB 插圖、持久目錄和閱讀進度",
+    "zh-Hans": "低内存 EPUB/TXT 流式阅读器，支持浏览器端图片转换、EPUB 插图、持久目录和断点续读"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要上傳電子書到裝置",
+   "note": {
+    "en": "Needs e-books uploaded to the device",
+    "zh-Hant": "需要上傳電子書到裝置",
+    "zh-Hans": "需要把电子书上传到设备"
+   },
    "files": [
     {
      "p": "app.info",
@@ -802,18 +878,28 @@
   {
    "id": "FluidPendant",
    "dir": "FluidPendant",
-   "name": "Fluid Pendant",
-   "name_zh": "流體掛件",
+   "names": {
+    "en": "Fluid Pendant",
+    "zh-Hant": "流體掛件",
+    "zh-Hans": "流体挂件"
+   },
    "author": "wzh",
    "version": "0.0.4",
    "category": "media",
-   "description": "Shows time and animated decoration with a dot-matrix fluid effect",
-   "description_zh": "使用點陣流體效果顯示時間與動態裝飾",
+   "desc": {
+    "en": "Shows time and animated decoration with a dot-matrix fluid effect",
+    "zh-Hant": "使用點陣流體效果顯示時間與動態裝飾",
+    "zh-Hans": "使用点阵流体效果显示时间和动态装饰"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要 viper（執行時編譯 C 程式碼），瀏覽器無法執行",
+   "note": {
+    "en": "Needs viper (compiles C code at runtime), which cannot run in a browser",
+    "zh-Hant": "需要 viper（執行時編譯 C 程式碼），瀏覽器無法執行",
+    "zh-Hans": "需要 viper（运行时编译 C 代码），浏览器无法运行"
+   },
    "files": [
     {
      "p": "app.info",
@@ -844,18 +930,28 @@
   {
    "id": "holo_pc_monitor",
    "dir": "holo_pc_monitor",
-   "name": "PC Monitor",
-   "name_zh": "PC 監控",
+   "names": {
+    "en": "PC Monitor",
+    "zh-Hant": "PC 監控",
+    "zh-Hans": "PC 监控"
+   },
    "author": "",
    "version": "1.0.5",
    "category": "tool",
-   "description": "Shows CPU, GPU, memory, temperatures, clocks, fans, and trend charts through AIDA64 RemoteSensor",
-   "description_zh": "透過 AIDA64 RemoteSensor 顯示 CPU、GPU、記憶體、溫度、頻率、風扇與趨勢圖",
+   "desc": {
+    "en": "Shows CPU, GPU, memory, temperatures, clocks, fans, and trend charts through AIDA64 RemoteSensor",
+    "zh-Hant": "透過 AIDA64 RemoteSensor 顯示 CPU、GPU、記憶體、溫度、頻率、風扇與趨勢圖",
+    "zh-Hans": "通过 AIDA64 RemoteSensor 显示 CPU、GPU、内存、温度、频率、风扇和趋势图"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要電腦端的監控程式",
+   "note": {
+    "en": "Needs the companion monitoring program on a PC",
+    "zh-Hant": "需要電腦端的監控程式",
+    "zh-Hans": "需要电脑端的监控程序"
+   },
    "files": [
     {
      "p": "aida_client.lua",
@@ -898,18 +994,23 @@
   {
    "id": "MatrixRain",
    "dir": "MatrixRain",
-   "name": "Matrix Rain",
-   "name_zh": "程式碼雨",
+   "names": {
+    "en": "Matrix Rain",
+    "zh-Hant": "程式碼雨",
+    "zh-Hans": "代码雨"
+   },
    "author": "wzh",
    "version": "0.0.1",
    "category": "media",
-   "description": "Displays a full-screen green code rain effect",
-   "description_zh": "全螢幕顯示綠色字元雨特效",
+   "desc": {
+    "en": "Displays a full-screen green code rain effect",
+    "zh-Hant": "全螢幕顯示綠色字元雨特效",
+    "zh-Hans": "全屏显示绿色字符雨特效"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -928,18 +1029,28 @@
   {
    "id": "minecraft",
    "dir": "minecraft",
-   "name": "Minecraft",
-   "name_zh": "Minecraft",
+   "names": {
+    "en": "Minecraft",
+    "zh-Hant": "Minecraft",
+    "zh-Hans": "Minecraft"
+   },
    "author": "wzh",
    "version": "1.0.0",
    "category": "game",
-   "description": "Explore randomly generated islands, remove or place blocks, and save worlds and settings on the SD card",
-   "description_zh": "探索隨機生成的海島，拆除或放置方塊自由建造，地圖與設定儲存在 SD 卡中",
+   "desc": {
+    "en": "Explore randomly generated islands, remove or place blocks, and save worlds and settings on the SD card",
+    "zh-Hant": "探索隨機生成的海島，拆除或放置方塊自由建造，地圖與設定儲存在 SD 卡中",
+    "zh-Hans": "探索随机生成的海岛，拆除或放置方块自由建造，地图和设置保存在 SD 卡中"
+   },
    "entry": "main.lua",
    "license": "see LICENSE",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "依賴原生 classicube.so 模組",
+   "note": {
+    "en": "Depends on the native classicube.so module",
+    "zh-Hant": "依賴原生 classicube.so 模組",
+    "zh-Hans": "依赖原生 classicube.so 模块"
+   },
    "files": [
     {
      "p": "LICENSE-ClassiCube.txt",
@@ -986,18 +1097,28 @@
   {
    "id": "mjpeg_player",
    "dir": "mjpeg_player",
-   "name": "Videos Player",
-   "name_zh": "影片播放器",
+   "names": {
+    "en": "Videos Player",
+    "zh-Hant": "影片播放器",
+    "zh-Hans": "视频播放器"
+   },
    "author": "jie",
    "version": "1.2.1",
    "category": "media",
-   "description": "320×240 MJPEG AVI at 15 or 20 FPS, with firmware JPEG decoding and master volume for WAV audio.",
-   "description_zh": "320×240 MJPEG AVI，支援 15 和 20 FPS。韌體解碼 JPEG，同名 WAV 使用系統音量。",
+   "desc": {
+    "en": "320×240 MJPEG AVI at 15 or 20 FPS, with firmware JPEG decoding and master volume for WAV audio.",
+    "zh-Hant": "320×240 MJPEG AVI，支援 15 和 20 FPS。韌體解碼 JPEG，同名 WAV 使用系統音量。",
+    "zh-Hans": "320×240 MJPEG AVI，支持 15 和 20 FPS。固件解码 JPEG，同名 WAV 跟随系统音量。"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要 SD 卡上的 AVI 影片",
+   "note": {
+    "en": "Needs AVI videos on the SD card",
+    "zh-Hant": "需要 SD 卡上的 AVI 影片",
+    "zh-Hans": "需要 SD 卡上的 AVI 视频"
+   },
    "files": [
     {
      "p": "THIRD_PARTY_LICENSES.txt",
@@ -1032,18 +1153,28 @@
   {
    "id": "mp3_player",
    "dir": "mp3_player",
-   "name": "Music",
-   "name_zh": "音樂",
+   "names": {
+    "en": "Music",
+    "zh-Hant": "音樂",
+    "zh-Hans": "音乐"
+   },
    "author": "",
    "version": "1.14",
    "category": "media",
-   "description": "Plays MP3 and WAV files from /sd/mp3 with lyrics, Web management, and EQ tuning",
-   "description_zh": "播放 /sd/mp3 中的 MP3/WAV，支援歌詞、Web 管理與 EQ 調音",
+   "desc": {
+    "en": "Plays MP3 and WAV files from /sd/mp3 with lyrics, Web management, and EQ tuning",
+    "zh-Hant": "播放 /sd/mp3 中的 MP3/WAV，支援歌詞、Web 管理與 EQ 調音",
+    "zh-Hans": "播放 /sd/mp3 中的 MP3/WAV，支持歌词、Web 管理和 EQ 调音"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要 SD 卡上的 MP3 檔與音訊輸出",
+   "note": {
+    "en": "Needs MP3 files on the SD card and audio output",
+    "zh-Hant": "需要 SD 卡上的 MP3 檔與音訊輸出",
+    "zh-Hans": "需要 SD 卡上的 MP3 文件与音频输出"
+   },
    "files": [
     {
      "p": "app.info",
@@ -1106,18 +1237,28 @@
   {
    "id": "netease",
    "dir": "netease",
-   "name": "NetEase Music",
-   "name_zh": "網易雲音樂",
+   "names": {
+    "en": "NetEase Music",
+    "zh-Hant": "網易雲音樂",
+    "zh-Hans": "网易云音乐"
+   },
    "author": "jie",
    "version": "1.0.3",
    "category": "media",
-   "description": "QR login, PSRAM MP3 streaming, 5-band EQ and virtual bass",
-   "description_zh": "",
+   "desc": {
+    "en": "QR login, PSRAM MP3 streaming, 5-band EQ and virtual bass",
+    "zh-Hant": "扫码登录、在线歌单、MP3 流播、五段均衡与虚拟低音",
+    "zh-Hans": "扫码登录、在线歌单、MP3 流播、五段均衡与虚拟低音"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "依賴原生模組與帳號服務",
+   "note": {
+    "en": "Depends on native modules and an account service",
+    "zh-Hant": "依賴原生模組與帳號服務",
+    "zh-Hans": "依赖原生模块与账号服务"
+   },
    "files": [
     {
      "p": "about.lua",
@@ -1268,18 +1409,23 @@
   {
    "id": "NixieClock",
    "dir": "NixieClock",
-   "name": "Holo Clock",
-   "name_zh": "全息時鐘",
+   "names": {
+    "en": "Holo Clock",
+    "zh-Hant": "全息時鐘",
+    "zh-Hans": "全息时钟"
+   },
    "author": "",
    "version": "1.2.2",
    "category": "clock",
-   "description": "A multi-face desktop clock with weather, lunar phases, memos, fireworks, and classic nixie displays",
-   "description_zh": "融合天氣、月相、備忘錄、煙火動畫與經典輝光管介面的多錶盤桌面時鐘",
+   "desc": {
+    "en": "A multi-face desktop clock with weather, lunar phases, memos, fireworks, and classic nixie displays",
+    "zh-Hant": "融合天氣、月相、備忘錄、煙火動畫與經典輝光管介面的多錶盤桌面時鐘",
+    "zh-Hans": "融合天气、月相、备忘录、烟花动画与经典电子管界面的多表盘桌面时钟"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -1722,18 +1868,28 @@
   {
    "id": "pc_mirror",
    "dir": "pc_mirror",
-   "name": "PC Mirror",
-   "name_zh": "電腦投屏",
+   "names": {
+    "en": "PC Mirror",
+    "zh-Hant": "電腦投屏",
+    "zh-Hans": "电脑投屏"
+   },
    "author": "jie",
    "version": "0.0.1",
    "category": "media",
-   "description": "Mirrors a PC screen to the 320×240 display over LAN WebSocket with built-in Web connection setup",
-   "description_zh": "透過區域網路 WebSocket 將電腦畫面即時投屏到 320×240 螢幕，並提供內建 Web 連線設定",
+   "desc": {
+    "en": "Mirrors a PC screen to the 320×240 display over LAN WebSocket with built-in Web connection setup",
+    "zh-Hant": "透過區域網路 WebSocket 將電腦畫面即時投屏到 320×240 螢幕，並提供內建 Web 連線設定",
+    "zh-Hans": "通过局域网 WebSocket 将电脑画面实时投屏到 320×240 屏幕，并提供内置 Web 连接设置"
+   },
    "entry": "main.lua",
    "license": "GPL-3.0-only",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要電腦端的串流程式",
+   "note": {
+    "en": "Needs the companion streaming program on a PC",
+    "zh-Hant": "需要電腦端的串流程式",
+    "zh-Hans": "需要电脑端的串流程序"
+   },
    "files": [
     {
      "p": "NOTICE.txt",
@@ -1768,18 +1924,28 @@
   {
    "id": "photos",
    "dir": "photos",
-   "name": "Photos",
-   "name_zh": "照片",
+   "names": {
+    "en": "Photos",
+    "zh-Hant": "照片",
+    "zh-Hans": "照片"
+   },
    "author": "",
    "version": "0.0.2",
    "category": "media",
-   "description": "Plays photos stored on the device",
-   "description_zh": "播放裝置中儲存的照片",
+   "desc": {
+    "en": "Plays photos stored on the device",
+    "zh-Hant": "播放裝置中儲存的照片",
+    "zh-Hans": "播放设备中存储的照片"
+   },
    "entry": "photos.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要 SD 卡上的相片",
+   "note": {
+    "en": "Needs photos on the SD card",
+    "zh-Hant": "需要 SD 卡上的相片",
+    "zh-Hans": "需要 SD 卡上的照片"
+   },
    "files": [
     {
      "p": "app.info",
@@ -1798,18 +1964,23 @@
   {
    "id": "plane",
    "dir": "plane",
-   "name": "Plane",
-   "name_zh": "飛機大戰",
+   "names": {
+    "en": "Plane",
+    "zh-Hant": "飛機大戰",
+    "zh-Hans": "飞机大战"
+   },
    "author": "",
    "version": "0.0.1",
    "category": "game",
-   "description": "Pilot a plane, dodge bullets, and defeat enemies and bosses",
-   "description_zh": "駕駛飛機閃避彈幕，擊敗敵機與 Boss",
+   "desc": {
+    "en": "Pilot a plane, dodge bullets, and defeat enemies and bosses",
+    "zh-Hant": "駕駛飛機閃避彈幕，擊敗敵機與 Boss",
+    "zh-Hans": "驾驶飞机躲避弹幕，击败敌机和 Boss"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -1924,18 +2095,28 @@
   {
    "id": "qqmusic",
    "dir": "qqmusic",
-   "name": "QQ Music",
-   "name_zh": "QQ音樂",
+   "names": {
+    "en": "QQ Music",
+    "zh-Hant": "QQ音樂",
+    "zh-Hans": "QQ音乐"
+   },
    "author": "jie",
    "version": "1.0.3",
    "category": "media",
-   "description": "Unofficial QQ Music client for Cubic: QQ QR login, charts, MP3 and EQ",
-   "description_zh": "",
+   "desc": {
+    "en": "Unofficial QQ Music client for Cubic: QQ QR login, charts, MP3 and EQ",
+    "zh-Hant": "非官方 QQ 音乐客户端：QQ 扫码、榜单歌单、MP3 与均衡器",
+    "zh-Hans": "非官方 QQ 音乐客户端：QQ 扫码、榜单歌单、MP3 与均衡器"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "依賴原生模組與帳號服務",
+   "note": {
+    "en": "Depends on native modules and an account service",
+    "zh-Hant": "依賴原生模組與帳號服務",
+    "zh-Hans": "依赖原生模块与账号服务"
+   },
    "files": [
     {
      "p": "about.lua",
@@ -2074,18 +2255,28 @@
   {
    "id": "radio",
    "dir": "radio",
-   "name": "Radio",
-   "name_zh": "網路收音機",
+   "names": {
+    "en": "Radio",
+    "zh-Hant": "網路收音機",
+    "zh-Hans": "网络收音机"
+   },
    "author": "",
    "version": "0.1.5",
    "category": "media",
-   "description": "45 stations across China, the US and Europe, two-band EQ, multilingual control and station management",
-   "description_zh": "中国、美国、欧洲各 15 个电台，两段EQ、多语言网页控制及电台管理",
+   "desc": {
+    "en": "45 stations across China, the US and Europe, two-band EQ, multilingual control and station management",
+    "zh-Hant": "中国、美国、欧洲各 15 个电台，两段EQ、多语言网页控制及电台管理",
+    "zh-Hans": "中国、美国、欧洲各 15 个电台，两段EQ、多语言网页控制及电台管理"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "依賴原生 radio.so 模組",
+   "note": {
+    "en": "Depends on the native radio.so module",
+    "zh-Hant": "依賴原生 radio.so 模組",
+    "zh-Hans": "依赖原生 radio.so 模块"
+   },
    "files": [
     {
      "p": "app.info",
@@ -2160,18 +2351,28 @@
   {
    "id": "settings",
    "dir": "settings",
-   "name": "Settings",
-   "name_zh": "設定",
+   "names": {
+    "en": "Settings",
+    "zh-Hant": "設定",
+    "zh-Hans": "设置"
+   },
    "author": "",
    "version": "0.0.4",
    "category": "tool",
-   "description": "Adjusts Wi-Fi, Bluetooth controllers, and screen brightness",
-   "description_zh": "調整 Wi-Fi、藍牙手把與螢幕亮度",
+   "desc": {
+    "en": "Adjusts Wi-Fi, Bluetooth controllers, and screen brightness",
+    "zh-Hant": "調整 Wi-Fi、藍牙手把與螢幕亮度",
+    "zh-Hans": "调整 Wi-Fi、蓝牙手柄和屏幕亮度"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "裝置設定，網頁版沒有意義",
+   "note": {
+    "en": "Device settings; not meaningful on the web",
+    "zh-Hant": "裝置設定，網頁版沒有意義",
+    "zh-Hans": "设备设置，网页版没有意义"
+   },
    "files": [
     {
      "p": "app.info",
@@ -2246,18 +2447,23 @@
   {
    "id": "Spectrum",
    "dir": "Spectrum",
-   "name": "Spectrum",
-   "name_zh": "頻譜",
+   "names": {
+    "en": "Spectrum",
+    "zh-Hant": "頻譜",
+    "zh-Hans": "频谱"
+   },
    "author": "",
    "version": "0.0.1",
    "category": "media",
-   "description": "Captures audio and renders a real-time ring spectrum animation",
-   "description_zh": "擷取音訊並顯示環形即時頻譜動畫",
+   "desc": {
+    "en": "Captures audio and renders a real-time ring spectrum animation",
+    "zh-Hant": "擷取音訊並顯示環形即時頻譜動畫",
+    "zh-Hans": "采集音频并显示环形实时频谱动画"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "app.info",
@@ -2288,18 +2494,28 @@
   {
    "id": "videos",
    "dir": "videos",
-   "name": "GIF Player",
-   "name_zh": "GIF 播放器",
+   "names": {
+    "en": "GIF Player",
+    "zh-Hant": "GIF 播放器",
+    "zh-Hans": "GIF 播放器"
+   },
    "author": "",
    "version": "1.12",
    "category": "media",
-   "description": "Plays GIF animations stored on the device",
-   "description_zh": "播放裝置中儲存的 GIF 動圖",
+   "desc": {
+    "en": "Plays GIF animations stored on the device",
+    "zh-Hant": "播放裝置中儲存的 GIF 動圖",
+    "zh-Hans": "播放设备中存储的 GIF 动图"
+   },
    "entry": "videos.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "需要 GIF 動畫播放",
+   "note": {
+    "en": "Needs animated GIF playback",
+    "zh-Hant": "需要 GIF 動畫播放",
+    "zh-Hans": "需要 GIF 动画播放"
+   },
    "files": [
     {
      "p": "app.info",
@@ -2318,18 +2534,28 @@
   {
    "id": "weather",
    "dir": "weather",
-   "name": "Weather",
-   "name_zh": "天氣",
+   "names": {
+    "en": "Weather",
+    "zh-Hant": "天氣",
+    "zh-Hans": "天气"
+   },
    "author": "",
    "version": "1.16",
    "category": "weather",
-   "description": "Shows current weather, time, and a three-day forecast",
-   "description_zh": "顯示目前天氣、時間與三日天氣預報",
+   "desc": {
+    "en": "Shows current weather, time, and a three-day forecast",
+    "zh-Hant": "顯示目前天氣、時間與三日天氣預報",
+    "zh-Hans": "显示当前天气、时间和三日天气预报"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "partial",
-   "note": "天氣資料來自裝置雲端服務，網頁版只顯示介面",
+   "note": {
+    "en": "Weather data comes from the device's cloud service; the web version only shows the UI",
+    "zh-Hant": "天氣資料來自裝置雲端服務，網頁版只顯示介面",
+    "zh-Hans": "天气数据来自设备云端服务，网页版只显示界面"
+   },
    "files": [
     {
      "p": "app.info",
@@ -2764,18 +2990,28 @@
   {
    "id": "wifi_guide",
    "dir": "wifi_guide",
-   "name": "WiFi Setup",
-   "name_zh": "WiFi 配網",
+   "names": {
+    "en": "WiFi Setup",
+    "zh-Hant": "WiFi 配網",
+    "zh-Hans": "WiFi 配网"
+   },
    "author": "",
    "version": "2.2.3",
    "category": "tool",
-   "description": "Supports device hotspot and PC USB serial provisioning, then shows device controls after connection",
-   "description_zh": "支援裝置熱點與電腦 USB 序列埠兩種配網方式，並在連線後顯示裝置控制入口",
+   "desc": {
+    "en": "Supports device hotspot and PC USB serial provisioning, then shows device controls after connection",
+    "zh-Hant": "支援裝置熱點與電腦 USB 序列埠兩種配網方式，並在連線後顯示裝置控制入口",
+    "zh-Hans": "支持设备热点和电脑 USB 串口两种配网方式，并在联网后显示设备控制入口"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "unsupported",
-   "note": "裝置 Wi-Fi 設定，網頁版沒有意義",
+   "note": {
+    "en": "Device Wi-Fi setup; not meaningful on the web",
+    "zh-Hant": "裝置 Wi-Fi 設定，網頁版沒有意義",
+    "zh-Hans": "设备 Wi-Fi 设置，网页版没有意义"
+   },
    "files": [
     {
      "p": "README.md",
@@ -2838,18 +3074,23 @@
   {
    "id": "winter_scene",
    "dir": "winter_scene",
-   "name": "Winter TV",
-   "name_zh": "冬夜小電視",
+   "names": {
+    "en": "Winter TV",
+    "zh-Hant": "冬夜小電視",
+    "zh-Hans": "冬夜小电视"
+   },
    "author": "大潛",
    "version": "1.2.1",
    "category": "game",
-   "description": "Watch snow drift past a silver Christmas tree. Launch fireworks from your phone or let them play automatically.",
-   "description_zh": "銀白聖誕樹下雪花紛飛，煙火從兩側升空。可用手機單發、五連發或設定自動施放頻率。",
+   "desc": {
+    "en": "Watch snow drift past a silver Christmas tree. Launch fireworks from your phone or let them play automatically.",
+    "zh-Hant": "銀白聖誕樹下雪花紛飛，煙火從兩側升空。可用手機單發、五連發或設定自動施放頻率。",
+    "zh-Hans": "银白圣诞树下雪花翻飞，烟花从两侧升空。可用手机单发、五连发或设置自动燃放频率。"
+   },
    "entry": "main.lua",
    "license": "MIT",
    "icon": "main.png",
    "status": "ok",
-   "note": "",
    "files": [
     {
      "p": "LICENSE",
@@ -2876,18 +3117,28 @@
   {
    "id": "xiaozhi",
    "dir": "xiaozhi",
-   "name": "Xiaozhi",
-   "name_zh": "小智",
+   "names": {
+    "en": "Xiaozhi",
+    "zh-Hant": "小智",
+    "zh-Hans": "小智"
+   },
    "author": "",
    "version": "1.4.1",
    "category": "tool",
-   "description": "Connects to official or self-hosted Xiaozhi servers with voice chat, device MCP, and emoji UI",
-   "description_zh": "連接官方或自架小智伺服器，支援語音對話、裝置 MCP 與表情介面",
+   "desc": {
+    "en": "Connects to official or self-hosted Xiaozhi servers with voice chat, device MCP, and emoji UI",
+    "zh-Hant": "連接官方或自架小智伺服器，支援語音對話、裝置 MCP 與表情介面",
+    "zh-Hans": "连接官方或自建小智服务端，支持语音会话、设备 MCP 和表情界面"
+   },
    "entry": "main.lua",
    "license": "",
    "icon": "main.png",
    "status": "partial",
-   "note": "語音助理需要裝置麥克風與雲端，只顯示介面",
+   "note": {
+    "en": "The voice assistant needs the device microphone and its cloud service; only the UI is shown",
+    "zh-Hant": "語音助理需要裝置麥克風與雲端，只顯示介面",
+    "zh-Hans": "语音助理需要设备麦克风与云端，只显示界面"
+   },
    "files": [
     {
      "p": "ESP-SR-LICENSE.txt",

@@ -5,11 +5,16 @@ import path from 'node:path';
 
 const clone = process.argv[2] || '../holocubic-apps';
 const out = process.argv[3] || 'web/apps.json';
-const prev = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : { apps: [] };
-const prevStatus = new Map(prev.apps.map(a => [a.id, a.status]));
-const prevNote = new Map(prev.apps.map(a => [a.id, a.note]));
+const statusFile = fs.existsSync('tools/status.json') ? JSON.parse(fs.readFileSync('tools/status.json', 'utf8')) : {};
 const overrides = fs.existsSync('tools/overrides.json') ? JSON.parse(fs.readFileSync('tools/overrides.json', 'utf8')) : {};
 
+// Pick per-language values from app.info keys (name_en, name_zh_tw, name_zh_cn, ...) with sensible fallbacks.
+function i18n(info, base, fallback) {
+  const en = info[`${base}_en`] || info[base] || fallback;
+  const hant = info[`${base}_zh_tw`] || info[`${base}_zh_hant`] || info[`${base}_zh`] || info[`${base}_zh_cn`] || en;
+  const hans = info[`${base}_zh_cn`] || info[`${base}_zh_hans`] || info[`${base}_zh`] || info[`${base}_zh_tw`] || en;
+  return { en, 'zh-Hant': hant, 'zh-Hans': hans };
+}
 function parseInfo(text) {
   const o = {};
   for (const line of text.replace(/\r/g, '').split('\n')) {
@@ -52,18 +57,16 @@ for (const d of fs.readdirSync(clone).sort((a, b) => a.toLowerCase().localeCompa
   apps.push({
     id: d,
     dir: d,
-    name: info.name_en || info.name || d,
-    name_zh: info.name_zh_tw || info.name_zh_hant || info.name_zh || info.name_zh_cn || '',
+    names: i18n(info, 'name', d),
     author: info.author || '',
     version: info.version || '',
     category: info.category || '',
-    description: info.description_en || info.description || '',
-    description_zh: info.description_zh_tw || info.description_zh || '',
+    desc: i18n(info, 'description', ''),
     entry: info.entry || 'main.lua',
     license: detectLicense(pkg, info.entry || 'main.lua'),
     icon: info.icon || 'main.png',
-    status: prevStatus.get(d) || 'untested',   // untested | ok | partial | unsupported
-    note: prevNote.get(d) || '',
+    status: statusFile[d]?.status || 'untested',   // untested | ok | partial | unsupported
+    ...(statusFile[d]?.note ? { note: statusFile[d].note } : {}),
     files: walk(pkg).filter(f => f.p !== 'info.html'),
     ...(overrides[d] || {}),
   });
