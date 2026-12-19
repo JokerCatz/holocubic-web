@@ -8,6 +8,11 @@ our own implementation of the `lv_*` / `tmr` / `key` / `file` / ... API, written
 App code and images are fetched at runtime from the original repository (`?src=` overrides the base URL).
 The original repository has no license; all rights belong to ClocTeck and the app authors. Remove on request.
 
+## Scope
+Faithful to the original project: we run the original apps unmodified and support whatever the original API documents.
+Apps that need hardware or native code (viper, `.so` modules, I2S audio, companion PC programs) are listed as unsupported rather than rewritten.
+Re-implementations of apps would be a separate project.
+
 ## Dev
     npm i
     node tools/gen-apps.mjs ../holocubic-apps web/apps.json   # regenerate metadata (keeps status/note)
