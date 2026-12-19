@@ -77,6 +77,7 @@ async function play(id, variant) {
     sel.hidden = false; sel.onchange = () => go(id, sel.value);
   } else sel.hidden = true;
   $('#list-view').hidden = true; $('#play-view').hidden = false;
+  $('#tap').hidden = !a.feed; $('#mic').hidden = !a.mic;
   $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
   const cr = $('#credit'); cr.textContent = '';
   cr.append(`原作：${a.author || 'ClocTeck'}${' · ' + (a.license || '原作未標示授權')}${a.credit ? ' · ' + a.credit : ''} · `);
@@ -125,19 +126,30 @@ stage.addEventListener('pointermove', (e) => {
 });
 stage.addEventListener('pointerup', () => { if (sw && !sw.done) tap(K.HOME); sw = null; });
 
-// ---- tilt: DeviceOrientation on phones; pointer position on desktop
-let tiltOn = false, tiltSensor = false;
+// ---- sensors: tilt (DeviceOrientation, zeroed to the pose you hold when enabling), shake (DeviceMotion), microphone
+let tiltOn = false, tiltSensor = false, base = null;
 $('#tilt').onclick = async () => {
-  tiltOn = !tiltOn; $('#tilt').classList.toggle('on', tiltOn);
+  tiltOn = !tiltOn; $('#tilt').classList.toggle('on', tiltOn); base = null;
   if (!tiltOn) return rt.imu(0, 0);
-  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch { /* denied -> pointer fallback */ }
+  try { for (const E of [DeviceOrientationEvent, DeviceMotionEvent]) if (typeof E !== 'undefined' && E.requestPermission) await E.requestPermission(); } catch { /* denied -> pointer fallback */ }
 };
 addEventListener('deviceorientation', (e) => {
   if (!tiltOn || e.gamma == null) return;
-  tiltSensor = true; rt.imu(e.gamma, e.beta - 0);
+  tiltSensor = true;
+  if (!base) base = { g: e.gamma, b: e.beta };               // zero point = how you are holding the phone right now
+  rt.imu(e.gamma - base.g, e.beta - base.b);
 });
+addEventListener('devicemotion', (e) => {
+  const a = e.accelerationIncludingGravity; if (!tiltOn || !a || a.x == null) return;
+  rt.accel(a.x / 9.80665, a.y / 9.80665, a.z / 9.80665);
+});
+$('#mic').onclick = async () => {
+  const b = $('#mic');
+  if (rt.mic.ready) { rt.mic.disable(); b.classList.remove('on'); return; }
+  try { await rt.mic.enable(); b.classList.add('on'); } catch (e) { b.textContent = '🎤 無法使用'; setTimeout(() => (b.textContent = '🎤 聲音'), 2500); }
+};
+$('#tap').onclick = () => rt.tap();
 
 renderList();
 if (location.hash.length > 2) route(); else if (q.get('app')) go(q.get('app'), q.get('variant') || undefined);
-
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !q.get('src')) navigator.serviceWorker.register('sw.js').catch(() => {});

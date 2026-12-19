@@ -34,6 +34,8 @@
         ]
       }
     ],
-    "credit": "美術：mochimochi-man (MIT) · ASCII 魚靈感：POWER-PILL/ASCII-Aquarium、Asciiquarium"
+    "credit": "美術：mochimochi-man (MIT) · ASCII 魚靈感：POWER-PILL/ASCII-Aquarium、Asciiquarium",
+    "feed": true,
+    "mic": true
   }
 }

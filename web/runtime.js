@@ -1,6 +1,7 @@
 // Runs one HoloCubic Lua app inside the browser (wasmoon = Lua 5.4 in WebAssembly).
 import { Scene, CONSTANTS } from './lvgl.js';
-import { VFS } from './vfs.js';
+import { VFS, toB64 } from './vfs.js';
+import { Mic } from './mic.js';
 
 export class Runtime {
   constructor({ canvas, base, apps, onExit, onLaunch, onLog }) {
@@ -8,7 +9,7 @@ export class Runtime {
     this.scene = new Scene(canvas);
     this.vfs = new VFS(base);
     this.factory = new globalThis.wasmoon.LuaFactory(new URL('./vendor/glue.wasm', import.meta.url).href);
-    this.lua = null; this.running = false; this.token = 0;
+    this.lua = null; this.running = false; this.token = 0; this.mic = new Mic();
     this.timers = new Map(); this.nextTimer = 1;
     this.resetDiag();
   }
@@ -41,6 +42,9 @@ export class Runtime {
     set('launch', (id2) => queueMicrotask(() => { if (alive()) this.onLaunch?.(id2); }));
     set('read', (p) => this.vfs.read(p));
     set('readb64', (p) => this.vfs.readB64(p));
+    set('mic_start', () => this.mic.ready);
+    set('mic_read', (n) => this.mic.ready ? toB64(this.mic.read(n)) : '');
+    set('mic_stop', () => {});
     set('write', (p, s) => this.vfs.write(p, s));
     set('exists', (p) => this.vfs.exists(p));
     set('stat', (p) => this.vfs.stat(p));
@@ -93,6 +97,12 @@ export class Runtime {
   }
 
   key(code, evt) { if (this.running) try { this.lua.global.get('__key_event')?.(code, evt); } catch (e) { this.err('key: ' + e.message); } }
+  accel(x, y, z) { if (this.running) try { this.lua.global.get('__accel_event')?.(x, y, z); } catch (e) { this.err('accel: ' + e.message); } }
+  // Tap the device: two short acceleration impulses, exactly what the original shake detector looks for.
+  tap() {
+    const seq = [[0, 1.7], [110, 1.0], [220, 1.7], [330, 1.0]];
+    for (const [t, g] of seq) setTimeout(() => this.accel(0, 0, g), t);
+  }
   imu(roll, pitch) { if (this.running) try { this.lua.global.get('__imu_event')?.(roll, pitch); } catch (e) { this.err('imu: ' + e.message); } }
 
   stop() {

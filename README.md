@@ -13,6 +13,12 @@ The original repository has no license; all rights belong to ClocTeck and the ap
 Apps with art styles take a second segment: `#/CyberAquarium` (ASCII, the original default), `#/CyberAquarium/reef`, `#/CyberAquarium/chibi`.
 The URL updates as you navigate, so the phone's Back button works and the address bar is always a valid link (there is also a Share button).
 
+## Sensors (phone)
+- **傾斜 (tilt/shake):** DeviceOrientation + DeviceMotion. Tilt is zeroed to the pose you hold when you tap the button; the accelerometer feeds `imu.raw()`,
+  so the aquarium's original shake/tap detection works. iOS asks for permission; HTTPS is required (GitHub Pages is).
+- **🎤 聲音 (microphone):** the browser microphone is exposed as the device's I2S RX (8 kHz, 32-bit words), so the original clap-to-feed code runs unchanged.
+- **🐟 輕敲餵食:** injects the same two-impulse "tap" the original detector looks for, for desktop or when you do not want to shake the phone.
+
 ## Licenses
 - This repository's own code (emulator, shims, page): MIT, see `LICENSE`.
 - `web/vendor/`: [wasmoon](https://github.com/ceifa/wasmoon) (MIT, bundles Lua 5.4, MIT), see `web/vendor/LICENSE-wasmoon.txt`.

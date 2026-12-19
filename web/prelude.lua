@@ -2,7 +2,7 @@
 -- Written from the public API docs; not derived from firmware source.
 local J = {}
 for _, k in ipairs{ "log", "report", "missing", "now", "tmr_start", "tmr_stop", "exit", "launch", "read", "write", "exists", "stat",
-                    "listdir", "remove", "rename", "readb64", "localtime", "epoch2cal", "http", "rand_seed" } do
+                    "listdir", "remove", "rename", "readb64", "mic_start", "mic_read", "mic_stop", "localtime", "epoch2cal", "http", "rand_seed" } do
   J[k] = _G["__js_" .. k]; _G["__js_" .. k] = nil
 end
 local APP = __APP; __APP = nil          -- { id, dir, entry, name }
@@ -222,6 +222,20 @@ function lv_canvas_blit_rgb565(id, x, y, w, h, data, opts)
   return true
 end
 
+-- i2s: microphone input only (RX). 32-bit little-endian words with the signal in the high 16 bits, like the device.
+i2s = setmetatable({ MODE_MASTER = 1, MODE_SLAVE = 2, MODE_TX = 4, MODE_RX = 8, CHANNEL_ONLY_LEFT = 1, CHANNEL_ONLY_RIGHT = 2,
+  CHANNEL_RIGHT_LEFT = 0, FORMAT_I2S = 1 }, { __index = function() return ghost end })
+function i2s.start(id, cfg)
+  if type(cfg) == "table" and type(cfg.mode) == "number" and (cfg.mode & 8) ~= 0 then return J.mic_start() and true or false end
+  return nil
+end
+function i2s.read(id, n, timeout)
+  local b = J.mic_read(n or 2048)
+  if b and #b > 0 then return b64dec(b) end
+  return ""
+end
+function i2s.stop() J.mic_stop() end
+
 -- ---------------------------------------------------------------- file
 file = {}
 function file.exists(p) return J.exists(p) and true or false end
@@ -308,10 +322,14 @@ function __imu_event(roll, pitch)
   __imu = { roll, pitch }
   if appev.imu then safe("app.on(imu)", appev.imu, "imu", roll, pitch, 0, 0, 0, millis()) end
 end
-local imu_seq = 0
+local imu_seq, accel = 0, nil
 imu = {}
+function __accel_event(x, y, z) accel = { x, y, z }; imu_seq = imu_seq + 1 end     -- in g, pushed by the page (DeviceMotion)
 function imu.raw()
-  local r, p = math.rad((__imu or { 0, 0 })[1]), math.rad((__imu or { 0, 0 })[2])
+  if accel then
+    return math.floor(accel[1] * 4096), math.floor(accel[2] * 4096), math.floor(accel[3] * 4096), 0, 0, 0, millis(), imu_seq
+  end
+  local r, p = math.rad((__imu or { 0, 0 })[1]), math.rad((__imu or { 0, 0 })[2])   -- no sensor: derive from the tilt pad
   imu_seq = imu_seq + 1
   return math.floor(math.sin(p) * 4096), math.floor(math.sin(r) * 4096), math.floor(math.cos(r) * math.cos(p) * 4096), 0, 0, 0, millis(), imu_seq
 end
