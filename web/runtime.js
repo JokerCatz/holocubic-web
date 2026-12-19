@@ -42,8 +42,8 @@ export class Runtime {
     set('launch', (id2) => queueMicrotask(() => { if (alive()) this.onLaunch?.(id2); }));
     set('read', (p) => this.vfs.read(p));
     set('readb64', (p) => this.vfs.readB64(p));
-    set('mic_start', () => this.mic.ready);
-    set('mic_read', (n) => this.mic.ready ? toB64(this.mic.read(n)) : '');
+    set('mic_start', () => true);                 // the I2S port always exists (virtual silence when no real mic)
+    set('mic_read', (n) => toB64(this.mic.read(n)));
     set('mic_stop', () => {});
     set('write', (p, s) => this.vfs.write(p, s));
     set('exists', (p) => this.vfs.exists(p));
@@ -103,6 +103,8 @@ export class Runtime {
     const seq = [[0, 1.7], [110, 1.0], [220, 1.7], [330, 1.0]];
     for (const [t, g] of seq) setTimeout(() => this.accel(0, 0, g), t);
   }
+  shake() { for (let i = 0; i < 10; i++) setTimeout(() => this.accel(i % 2 ? 0.1 : 1.9, 0, 1), i * 90); setTimeout(() => this.accel(0, 0, 1), 950); }
+  clap() { this.mic.clap(); }
   imu(roll, pitch) { if (this.running) try { this.lua.global.get('__imu_event')?.(roll, pitch); } catch (e) { this.err('imu: ' + e.message); } }
 
   stop() {

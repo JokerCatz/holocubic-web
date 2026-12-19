@@ -29,3 +29,16 @@ button.on{border-color:var(--acc);color:var(--acc)}
 select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 6px;max-width:42vw}
 .bar span{min-width:0}
 .sub2{justify-content:center;margin:-2px 0 8px}.sub2 button{flex:0 0 auto}
+.sim{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px}
+.sim summary{cursor:pointer;color:var(--dim);font-size:13px}
+.simrow{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;justify-content:center}
+#tiltpad{position:relative;width:150px;height:150px;border:1px solid var(--line);border-radius:12px;background:#0d1219;touch-action:none;user-select:none;-webkit-user-select:none;flex:0 0 auto}
+#tiltpad::before,#tiltpad::after{content:"";position:absolute;background:var(--line)}
+#tiltpad::before{left:50%;top:0;bottom:0;width:1px}#tiltpad::after{top:50%;left:0;right:0;height:1px}
+#tiltpad span{position:absolute;font-size:11px;color:var(--dim)}
+#tiltpad .t{top:3px;left:50%;transform:translateX(-50%)}#tiltpad .b{bottom:3px;left:50%;transform:translateX(-50%)}#tiltpad .l{left:4px;top:50%;transform:translateY(-50%)}#tiltpad .r{right:4px;top:50%;transform:translateY(-50%)}
+#tiltdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;left:50%;top:50%;border-radius:50%;background:var(--acc);opacity:.85;pointer-events:none}
+.simbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-width:210px}
+.simbtns button{padding:9px 6px;font-size:14px}.simbtns small{color:var(--dim);margin-left:2px}
+.simbtns label{font-size:12px;color:var(--dim);align-self:center}.simbtns output{grid-column:1/-1;font-size:12px;color:var(--dim);text-align:center}
+.ver{font-size:11px;opacity:.7}

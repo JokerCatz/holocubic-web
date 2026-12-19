@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp build version
+        run: echo "{\"sha\":\"$GITHUB_SHA\",\"date\":\"$(date -u '+%Y-%m-%d %H:%M')\"}" > web/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

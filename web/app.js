@@ -77,7 +77,7 @@ async function play(id, variant) {
     sel.hidden = false; sel.onchange = () => go(id, sel.value);
   } else sel.hidden = true;
   $('#list-view').hidden = true; $('#play-view').hidden = false;
-  $('#tap').hidden = !a.feed; $('#mic').hidden = !a.mic;
+  $('#sim').open = !!a.feed; setTilt(0, 0);
   $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
   const cr = $('#credit'); cr.textContent = '';
   cr.append(`原作：${a.author || 'ClocTeck'}${' · ' + (a.license || '原作未標示授權')}${a.credit ? ' · ' + a.credit : ''} · `);
@@ -118,7 +118,6 @@ addEventListener('keyup', (e) => { const c = keymap[e.key]; if (c) release(c); }
 const stage = $('#stage'); let sw = null;
 stage.addEventListener('pointerdown', (e) => { sw = { x: e.clientX, y: e.clientY, done: false }; stage.setPointerCapture(e.pointerId); });
 stage.addEventListener('pointermove', (e) => {
-  if (tiltOn && !tiltSensor) { const r = stage.getBoundingClientRect(); rt.imu(((e.clientX - r.left) / r.width - 0.5) * 60, ((e.clientY - r.top) / r.height - 0.5) * 60); }
   if (!sw || sw.done) return;
   const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
   if (Math.hypot(dx, dy) < 28) return;
@@ -126,29 +125,55 @@ stage.addEventListener('pointermove', (e) => {
 });
 stage.addEventListener('pointerup', () => { if (sw && !sw.done) tap(K.HOME); sw = null; });
 
-// ---- sensors: tilt (DeviceOrientation, zeroed to the pose you hold when enabling), shake (DeviceMotion), microphone
-let tiltOn = false, tiltSensor = false, base = null;
+// ---- sensors. Firmware semantics: roll = fore/aft angle (negative = leaning back), pitch = left/right angle.
+let tiltOn = false, base = null;
 $('#tilt').onclick = async () => {
   tiltOn = !tiltOn; $('#tilt').classList.toggle('on', tiltOn); base = null;
-  if (!tiltOn) return rt.imu(0, 0);
-  try { for (const E of [DeviceOrientationEvent, DeviceMotionEvent]) if (typeof E !== 'undefined' && E.requestPermission) await E.requestPermission(); } catch { /* denied -> pointer fallback */ }
+  if (!tiltOn) return setTilt(0, 0);
+  try { for (const E of [DeviceOrientationEvent, DeviceMotionEvent]) if (typeof E !== 'undefined' && E.requestPermission) await E.requestPermission(); } catch { /* denied */ }
 };
 addEventListener('deviceorientation', (e) => {
   if (!tiltOn || e.gamma == null) return;
-  tiltSensor = true;
-  if (!base) base = { g: e.gamma, b: e.beta };               // zero point = how you are holding the phone right now
-  rt.imu(e.gamma - base.g, e.beta - base.b);
+  if (!base) base = { g: e.gamma, b: e.beta };               // zero point = how you are holding the phone when you enabled it
+  setTilt(e.beta - base.b, e.gamma - base.g);
 });
 addEventListener('devicemotion', (e) => {
   const a = e.accelerationIncludingGravity; if (!tiltOn || !a || a.x == null) return;
   rt.accel(a.x / 9.80665, a.y / 9.80665, a.z / 9.80665);
 });
+
+// ---- simulator panel (no phone sensors needed)
+const tpad = $('#tiltpad'); let latch = false;
+let curTilt = [0, 0];
+setInterval(() => rt.imu(curTilt[0], curTilt[1]), 60);     // the device reports orientation continuously (~16 Hz); "hold for 2.5 s" logic depends on it
+function setTilt(roll, pitch) {
+  curTilt = [roll, pitch];
+  const c = (v) => Math.max(-50, Math.min(50, v)) / 100 + 0.5;
+  $('#tiltdot').style.left = c(pitch) * 100 + '%'; $('#tiltdot').style.top = c(roll) * 100 + '%';
+  $('#s-read').textContent = `前後 ${Math.round(roll)}° · 左右 ${Math.round(pitch)}°`;
+}
+const padMove = (e) => { const r = tpad.getBoundingClientRect(); setTilt((((e.clientY - r.top) / r.height) - 0.5) * 100, (((e.clientX - r.left) / r.width) - 0.5) * 100); };
+tpad.addEventListener('pointerdown', (e) => { tpad.setPointerCapture(e.pointerId); padMove(e); });
+tpad.addEventListener('pointermove', (e) => { if (e.buttons || e.pressure > 0) padMove(e); });
+const padEnd = () => { if (!latch) setTilt(0, 0); };
+tpad.addEventListener('pointerup', padEnd); tpad.addEventListener('pointercancel', padEnd);
+$('#s-latch').onchange = (e) => { latch = e.target.checked; if (!latch) setTilt(0, 0); };
+$('#s-zero').onclick = () => setTilt(0, 0);
+$('#s-tap').onclick = () => rt.tap();
+$('#s-shake').onclick = () => rt.shake();
+$('#s-clap').onclick = () => rt.clap();
 $('#mic').onclick = async () => {
   const b = $('#mic');
-  if (rt.mic.ready) { rt.mic.disable(); b.classList.remove('on'); return; }
-  try { await rt.mic.enable(); b.classList.add('on'); } catch (e) { b.textContent = '🎤 無法使用'; setTimeout(() => (b.textContent = '🎤 聲音'), 2500); }
+  if (rt.mic.ready) { rt.mic.disable(); b.classList.remove('on'); b.textContent = '🎤 真實麥克風'; return; }
+  try { await rt.mic.enable(); b.classList.add('on'); b.textContent = '🎤 麥克風已開'; } catch { b.textContent = '🎤 無法使用'; setTimeout(() => (b.textContent = '🎤 真實麥克風'), 2500); }
 };
-$('#tap').onclick = () => rt.tap();
+addEventListener('keydown', (e) => {
+  if ($('#play-view').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase(); if (k === 'f') rt.tap(); else if (k === 'g') rt.shake(); else if (k === 'c') rt.clap();
+});
+
+// ---- build stamp (written by the deploy workflow) so you can tell which version you are looking at
+fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(v => { $('#ver').textContent = v ? `版本 ${v.sha.slice(0, 7)} · ${v.date} UTC` : '版本 dev（本機）'; });
 
 renderList();
 if (location.hash.length > 2) route(); else if (q.get('app')) go(q.get('app'), q.get('variant') || undefined);

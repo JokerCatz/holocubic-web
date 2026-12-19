@@ -19,6 +19,11 @@ The URL updates as you navigate, so the phone's Back button works and the addres
 - **🎤 聲音 (microphone):** the browser microphone is exposed as the device's I2S RX (8 kHz, 32-bit words), so the original clap-to-feed code runs unchanged.
 - **🐟 輕敲餵食:** injects the same two-impulse "tap" the original detector looks for, for desktop or when you do not want to shake the phone.
 
+## No sensors? Use the simulator panel
+Every app page has a 🎛 panel: a tilt pad (drag; forward/back = roll, left/right = pitch; "lock" keeps it, hold the top edge for 2.5 s to toggle the aquarium's fishing mode),
+tap / shake buttons (keys F / G) and a clap button (key C). A virtual microphone provides silence plus simulated claps; the real microphone is optional.
+The page footer shows the deployed build (commit and time), so you can tell which version you are looking at.
+
 ## Licenses
 - This repository's own code (emulator, shims, page): MIT, see `LICENSE`.
 - `web/vendor/`: [wasmoon](https://github.com/ceifa/wasmoon) (MIT, bundles Lua 5.4, MIT), see `web/vendor/LICENSE-wasmoon.txt`.
