@@ -11,7 +11,7 @@ const data = await (await fetch('apps.json')).json();
 $('#src-link').href = data.source;
 const rt = new Runtime({
   canvas: $('#screen'), base: SRC, apps: data.apps,
-  onExit: () => showList(), onLaunch: (id) => play(id),
+  onExit: () => go(''), onLaunch: (id) => go(id),
 });
 window.__hc = { rt, diag: () => rt.diag, vfs: () => rt.vfs.stats };
 
@@ -26,23 +26,55 @@ function renderList() {
     b.querySelector('b').textContent = a.name_zh || a.name;
     b.querySelector('small').textContent = a.author ? `${a.name} · ${a.author}` : a.name;
     if (a.note) b.title = a.note;
-    b.onclick = () => play(a.id);
+    b.onclick = () => go(a.id);
     return b;
   }));
 }
 $('#show-all').onchange = renderList;
 
 function showList() {
-  rt.stop(); history.replaceState(null, '', location.pathname + (q.get('src') ? `?src=${encodeURIComponent(q.get('src'))}` : ''));
+  rt.stop(); cur = '';
   $('#play-view').hidden = true; $('#list-view').hidden = false;
 }
+
+// ---- share links:  #/<app>  or  #/<app>/<variant>   (app id is case-insensitive)
+let cur = '';
+const findApp = (id) => data.apps.find(a => a.id.toLowerCase() === String(id).toLowerCase());
+function parseHash() {
+  const [id, variant] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  return { id: id || '', variant: variant || '' };
+}
+function hashFor(id, variant) {
+  const a = findApp(id);
+  const v = a?.variants?.length && variant && variant !== a.variants[0].id ? '/' + encodeURIComponent(variant) : '';
+  return a ? '#/' + encodeURIComponent(a.id) + v : '';
+}
+function go(id, variant) {            // user-initiated navigation: updates the URL (so Back works), router does the rest
+  const h = hashFor(id, variant);
+  if (h === (location.hash || '')) return route();
+  if (h) location.hash = h; else history.pushState(null, '', location.pathname + location.search), route();
+}
+function route() {
+  const { id, variant } = parseHash();
+  const a = id && findApp(id);
+  if (!a) return cur ? showList() : undefined;
+  const v = a.variants?.some(x => x.id === variant) ? variant : '';
+  const key = a.id + '/' + v;
+  if (key === cur) return;
+  cur = key; play(a.id, v || undefined);
+}
+addEventListener('hashchange', route);
+$('#share').onclick = async () => {
+  const url = location.href;
+  try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); $('#share').textContent = '已複製 ✓'; setTimeout(() => ($('#share').textContent = '分享'), 1500); } } catch { /* cancelled */ }
+};
 async function play(id, variant) {
   const a = data.apps.find(x => x.id === id); if (!a) return;
   const sel = $('#variant');
   if (a.variants?.length) {
-    variant = variant || localStorage.getItem('hcw-variant-' + id) || a.variants[0].id;
+    variant = variant || a.variants[0].id;      // links are deterministic: no variant in the URL = the app's default
     sel.replaceChildren(...a.variants.map(v => Object.assign(document.createElement('option'), { value: v.id, textContent: v.label, selected: v.id === variant })));
-    sel.hidden = false; sel.onchange = () => { localStorage.setItem('hcw-variant-' + id, sel.value); play(id, sel.value); };
+    sel.hidden = false; sel.onchange = () => go(id, sel.value);
   } else sel.hidden = true;
   $('#list-view').hidden = true; $('#play-view').hidden = false;
   $('#title').textContent = a.name_zh || a.name; $('#err').hidden = true;
@@ -56,7 +88,7 @@ async function play(id, variant) {
   ld.textContent = '';
   setTimeout(() => clearInterval(poll), 60000);
 }
-$('#back').onclick = showList;
+$('#back').onclick = () => go('');
 
 // ---- keys: on-screen pad, keyboard, swipe
 const held = new Map();
@@ -106,6 +138,6 @@ addEventListener('deviceorientation', (e) => {
 });
 
 renderList();
-if (q.get('app')) play(q.get('app'), q.get('variant') || undefined);
+if (location.hash.length > 2) route(); else if (q.get('app')) go(q.get('app'), q.get('variant') || undefined);
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !q.get('src')) navigator.serviceWorker.register('sw.js').catch(() => {});

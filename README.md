@@ -8,6 +8,11 @@ our own implementation of the `lv_*` / `tmr` / `key` / `file` / ... API, written
 App code and images are fetched at runtime from the original repository (`?src=` overrides the base URL).
 The original repository has no license; all rights belong to ClocTeck and the app authors. Remove on request.
 
+## Share links
+`https://jokercatz.github.io/holocubic-web/#/<app>` opens an app directly (app id is case-insensitive), e.g. `#/2048`, `#/MatrixRain`.
+Apps with art styles take a second segment: `#/CyberAquarium` (ASCII, the original default), `#/CyberAquarium/reef`, `#/CyberAquarium/chibi`.
+The URL updates as you navigate, so the phone's Back button works and the address bar is always a valid link (there is also a Share button).
+
 ## Licenses
 - This repository's own code (emulator, shims, page): MIT, see `LICENSE`.
 - `web/vendor/`: [wasmoon](https://github.com/ceifa/wasmoon) (MIT, bundles Lua 5.4, MIT), see `web/vendor/LICENSE-wasmoon.txt`.
